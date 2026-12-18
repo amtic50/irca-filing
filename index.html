@@ -1,0 +1,1413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0d3b5c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="IRCA Filing">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADb0lEQVR4nO3dsW0cRxSA4aPhSIAcqwA1IciNGJArYD2qQIEaMcAmVABjB4odKHFkA/p3b97cfl8By7mZn+9ulwfp6e3HTzf4Wb+sXgB7ExCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASARE8uupV399fjn1+j/t3ecPq5fwIE6cQGPruc1e216ezvjvnjY6HqMo8hmI5PiANho/t91WO9DBAe14HjuueQ5vYSQCIhEQiYBIBERy7p8ydvGQN2L3eUZqAj2s1+eXO/xiCOjBnZ2RgC7hvIYEdBUnNSQgEgFdyBlD6OCAfL3mavw1/loOPyBvYSQCIhEQiYBIBEQiIBIBkQiIREAkAiIREMni70S/+ePb2gU8gO9f3y/86SsnkHoOsXYblwWkngMt3EyfgUjWBGT8HG7VlppAJAIiERCJgEgERCIgEgGRCIhEQCQCItngn7j77fc/Vy9hmb//+rJ6Cf9j+gS6cj23HV7+6IDmb98dDN+E0QExn4BIBEQyOqD59yB3MHwTRgd0G799Z5v/8jd4DjR/E69s+gRiOAGRCIhEQCQCIhEQiYBIBESywYPE4d9nONX8h6jTJ9CV67nt8PJHBzR/++5g+CaMDoj5BEQiIJLRAc2/B7mD4ZswOqDb+O072/yXv8FzoPmbeGXTJxDDCYhEQCQCIhEQiYBIBEQiIJINHiQO/z7Dv13wmef0CbRRPbfdVnuI0QHteB47rrkYHRDzCYhEQCSjA9rxpmbHNRejA7rtdh57rfYQGzwHuuCpbGT6BGI4AZEIiERAJGsC+v71/ZKf+8BWbemyCaShAy3czJVvYRo6xNptXPwcSEO78yGaREAkAiIREMnBAb37/OHYC3Ksww/IBCI5PiBDaKwzjsYEIjklIENooJMO5awJpKFRzjuOp7cfP5106R9en19OvT7/7ezf5NMD+kFG93efN4E7BcSjchdGIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCT/AHY7hiwjHnQPAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADb0lEQVR4nO3dsW0cRxSA4aPhSIAcqwA1IciNGJArYD2qQIEaMcAmVABjB4odKHFkA/p3b97cfl8By7mZn+9ulwfp6e3HTzf4Wb+sXgB7ExCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASARE8uupV399fjn1+j/t3ecPq5fwIE6cQGPruc1e216ezvjvnjY6HqMo8hmI5PiANho/t91WO9DBAe14HjuueQ5vYSQCIhEQiYBIBERy7p8ydvGQN2L3eUZqAj2s1+eXO/xiCOjBnZ2RgC7hvIYEdBUnNSQgEgFdyBlD6OCAfL3mavw1/loOPyBvYSQCIhEQiYBIBEQiIBIBkQiIREAkAiIREMni70S/+ePb2gU8gO9f3y/86SsnkHoOsXYblwWkngMt3EyfgUjWBGT8HG7VlppAJAIiERCJgEgERCIgEgGRCIhEQCQCItngn7j77fc/Vy9hmb//+rJ6Cf9j+gS6cj23HV7+6IDmb98dDN+E0QExn4BIBEQyOqD59yB3MHwTRgd0G799Z5v/8jd4DjR/E69s+gRiOAGRCIhEQCQCIhEQiYBIBESywYPE4d9nONX8h6jTJ9CV67nt8PJHBzR/++5g+CaMDoj5BEQiIJLRAc2/B7mD4ZswOqDb+O072/yXv8FzoPmbeGXTJxDDCYhEQCQCIhEQiYBIBEQiIJINHiQO/z7Dv13wmef0CbRRPbfdVnuI0QHteB47rrkYHRDzCYhEQCSjA9rxpmbHNRejA7rtdh57rfYQGzwHuuCpbGT6BGI4AZEIiERAJGsC+v71/ZKf+8BWbemyCaShAy3czJVvYRo6xNptXPwcSEO78yGaREAkAiIREMnBAb37/OHYC3Ksww/IBCI5PiBDaKwzjsYEIjklIENooJMO5awJpKFRzjuOp7cfP5106R9en19OvT7/7ezf5NMD+kFG93efN4E7BcSjchdGIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCT/AHY7hiwjHnQPAAAAAElFTkSuQmCC">
+<link rel="manifest" href="manifest.json">
+<title>IRCA Filing — APDCL IRCA Bongaigaon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0d3b5c; --navy2:#082c45; --amber:#f5a623; --amber-d:#b97a0a;
+  --bg:#eef2f5; --panel:#ffffff; --panel2:#f6f9fb; --ink:#16242e; --muted:#5d7180;
+  --line:#d7e1e8; --good:#177245; --good-bg:#e3f3ea; --warn:#9a6206; --warn-bg:#fdf0d3;
+  --bad:#b3261e; --chip:#e8eff4; --shadow:0 10px 30px rgba(13,59,92,.10);
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b141b; --panel:#13202b; --panel2:#0f1b25; --ink:#e8f0f5; --muted:#9db2c0;
+    --line:#26394a; --chip:#1c2f3f; --good:#5fd598; --good-bg:#123324; --warn:#f2c14e;
+    --warn-bg:#3a2c0d; --shadow:0 10px 30px rgba(0,0,0,.4); }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;min-height:40px}
+a{color:var(--navy)}
+@media (prefers-color-scheme:dark){a{color:#8fc7ea}}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* ---------- layout ---------- */
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.sidebar{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#eaf3f9;
+  padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;gap:12px;align-items:center;padding:2px 6px 18px;border-bottom:1px solid rgba(255,255,255,.16);margin-bottom:14px}
+.brand img{width:46px;height:46px;border-radius:11px}
+.brand h1{font-family:"Source Serif 4",serif;font-size:21px;margin:0;line-height:1.1}
+.brand p{margin:3px 0 0;font-size:11.5px;color:#b9d2e2;letter-spacing:.04em;text-transform:uppercase}
+.navbtn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;border:0;
+  color:#d7e8f2;padding:12px 12px;border-radius:10px;font-weight:600;font-size:15px}
+.navbtn svg{flex:none}
+.navbtn:hover{background:rgba(255,255,255,.09)}
+.navbtn.active{background:#fff;color:var(--navy)}
+.navbtn .badge{margin-left:auto;background:var(--amber);color:#231600;font-size:12px;font-weight:800;
+  min-width:24px;height:24px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;padding:0 7px}
+.side-foot{margin-top:auto;font-size:12.5px;color:#b9d2e2;line-height:1.55;padding:12px 6px 0;border-top:1px solid rgba(255,255,255,.16)}
+.side-foot a{color:#ffd98a}
+.status-pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;
+  padding:5px 10px;border-radius:999px;background:var(--warn-bg);color:var(--warn)}
+.status-pill.on{background:var(--good-bg);color:var(--good)}
+.status-pill .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.sidebar .status-pill{margin:4px 6px 10px}
+
+main{padding:26px 30px 60px;max-width:1240px;width:100%;margin:0 auto}
+.topbar{display:none}
+.page-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px;margin-bottom:18px}
+.page-head h2{font-family:"Source Serif 4",serif;font-size:30px;margin:0;line-height:1.12}
+.page-head p{margin:5px 0 0;color:var(--muted);font-size:14.5px;max-width:640px}
+.page-head .spacer{flex:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px 17px;box-shadow:var(--shadow)}
+.stat b{font-size:27px;display:block;line-height:1}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.stat.amber b{color:var(--amber-d)} @media(prefers-color-scheme:dark){.stat.amber b{color:var(--amber)}}
+.notice{background:var(--warn-bg);border:1px solid #ecd28f;color:var(--ink);border-radius:var(--radius);
+  padding:13px 16px;font-size:14px;line-height:1.55;margin-bottom:18px}
+@media(prefers-color-scheme:dark){.notice{border-color:#5c4712}}
+.notice b{color:var(--warn)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink);padding:9px 16px;font-weight:700;font-size:14px;text-decoration:none}
+.btn:hover{border-color:var(--navy)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy2)}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#231600}
+.btn.good{background:var(--good);border-color:var(--good);color:#fff}
+.btn.small{min-height:36px;padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.55;cursor:wait}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;letter-spacing:.05em;
+  text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.tag.sample{background:var(--warn-bg);color:var(--warn)}
+.tag.need{background:#fde3e1;color:var(--bad)} @media(prefers-color-scheme:dark){.tag.need{background:#3d1714;color:#ff9d97}}
+.tag.filed{background:var(--good-bg);color:var(--good)}
+.tag.idx{background:var(--navy);color:#fff;font-family:"IBM Plex Mono",monospace;letter-spacing:0;text-transform:none;font-size:12.5px}
+
+/* inbox */
+.doc-card{display:grid;grid-template-columns:118px 1fr auto;gap:18px;padding:18px;border-bottom:1px solid var(--line);align-items:start}
+.doc-card:last-child{border-bottom:0}
+.thumb{width:118px;height:150px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#33424e;
+  padding:12px 11px;overflow:hidden;position:relative;flex:none}
+.thumb .th-head{font-size:7.5px;font-weight:800;letter-spacing:.06em;color:var(--navy);border-bottom:2px solid var(--amber);padding-bottom:5px;margin-bottom:8px;text-transform:uppercase}
+.thumb .ln{height:5px;border-radius:3px;background:#d9e3ea;margin-bottom:6px}
+.thumb .ln.s{width:62%}.thumb .ln.m{width:82%}
+.thumb .th-sub{font-size:8.5px;font-weight:700;line-height:1.35;margin-bottom:7px;max-height:46px;overflow:hidden}
+.thumb .th-type{position:absolute;left:0;right:0;bottom:0;background:var(--navy);color:#fff;font-size:10px;
+  font-weight:800;letter-spacing:.08em;text-align:center;padding:4px}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.doc-main h3{margin:6px 0 4px;font-size:17px;line-height:1.3}
+.doc-meta{color:var(--muted);font-size:13px;line-height:1.6}
+.doc-meta .mono{font-size:12.5px}
+.suggest{margin-top:11px;background:var(--panel2);border:1px dashed var(--line);border-radius:10px;padding:11px 13px;font-size:14px;line-height:1.5}
+.suggest .lbl{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.suggest .why{color:var(--muted);font-size:13px;margin-top:2px}
+.doc-actions{display:flex;flex-direction:column;gap:9px;min-width:158px}
+.doc-actions .btn{width:100%}
+.empty{padding:44px 22px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px;font-family:"Source Serif 4",serif}
+
+/* files */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px;align-items:center}
+.search{flex:1;min-width:210px;position:relative}
+.search input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:11px;background:var(--panel);
+  color:var(--ink);padding:10px 14px 10px 40px;font-size:15px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:3px}
+.seg button{border:0;background:transparent;padding:8px 14px;border-radius:8px;font-weight:700;font-size:13.5px;color:var(--muted)}
+.seg button.active{background:var(--navy);color:#fff}
+table.register{width:100%;border-collapse:collapse}
+table.register th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+  padding:13px 16px;border-bottom:2px solid var(--line);background:var(--panel2)}
+table.register th:first-child{border-radius:14px 0 0 0} table.register th:last-child{border-radius:0 14px 0 0}
+table.register td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:14.5px}
+table.register tbody tr{cursor:pointer}
+table.register tbody tr:hover td{background:var(--panel2)}
+table.register tbody tr:last-child td{border-bottom:0}
+td .subj{font-weight:650}
+td .fno{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin-top:2px;word-break:break-all}
+.count-pill{display:inline-flex;min-width:30px;height:28px;padding:0 9px;border-radius:14px;background:var(--chip);
+  font-weight:800;align-items:center;justify-content:center;font-size:13.5px}
+.count-pill.has{background:var(--good-bg);color:var(--good)}
+.file-cards{display:none}
+.note-box{margin-top:16px;font-size:13.5px;line-height:1.65;color:var(--muted);
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px 18px}
+.note-box b{color:var(--ink)}
+
+/* file detail */
+.backlink{background:none;border:0;color:var(--navy);font-weight:700;padding:8px 2px;font-size:14.5px}
+@media(prefers-color-scheme:dark){.backlink{color:#8fc7ea}}
+.filed-row{display:grid;grid-template-columns:1fr auto;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line);align-items:center}
+.filed-row:last-child{border-bottom:0}
+.filed-row h4{margin:5px 0 3px;font-size:15.5px}
+.filed-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+/* upload + settings */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;
+  background:var(--panel);color:var(--ink);padding:10px 12px;font-size:15px}
+.field .hint{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+.drop{border:2px dashed var(--line);border-radius:var(--radius);padding:34px 20px;text-align:center;background:var(--panel2)}
+.drop.over{border-color:var(--amber);background:var(--warn-bg)}
+.drop b{font-family:"Source Serif 4",serif;font-size:19px;display:block;margin-bottom:6px}
+.drop p{color:var(--muted);font-size:14px;margin:0 0 16px;line-height:1.55}
+.pad{padding:22px}
+.pad h3{font-family:"Source Serif 4",serif;margin:0 0 8px;font-size:20px}
+.pad p{color:var(--muted);font-size:14.5px;line-height:1.65}
+ol.steps{line-height:1.75;font-size:14.5px;padding-left:22px;color:var(--ink)}
+ol.steps li{margin-bottom:5px}
+code{background:var(--chip);padding:1px 6px;border-radius:5px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;word-break:break-all}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:700;font-size:14.5px;padding:6px 0}
+pre{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;
+  font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+
+/* modal + toast */
+.overlay{position:fixed;inset:0;background:rgba(6,24,38,.55);display:none;align-items:flex-end;justify-content:center;z-index:60}
+.overlay.open{display:flex}
+.sheet{background:var(--panel);width:min(640px,100%);max-height:88vh;display:flex;flex-direction:column;
+  border-radius:18px 18px 0 0;padding:20px 20px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:821px){.overlay{align-items:center}.sheet{border-radius:18px}}
+.sheet h3{font-family:"Source Serif 4",serif;margin:0 0 4px;font-size:21px}
+.sheet .sub{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.55}
+.pick-list{overflow-y:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.pick-row{display:flex;gap:11px;align-items:center;width:100%;text-align:left;background:var(--panel);
+  border:0;border-bottom:1px solid var(--line);padding:12px 14px;color:var(--ink)}
+.pick-row:last-child{border-bottom:0}
+.pick-row:hover{background:var(--panel2)}
+.pick-row.sel{background:var(--good-bg)}
+.pick-row .ps{font-weight:650;font-size:14.5px;line-height:1.35}
+.pick-row .pf{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);word-break:break-all}
+.sheet-actions{display:flex;gap:10px;margin-top:16px}
+.sheet-actions .btn{flex:1}
+.add-form{display:flex;flex-direction:column;gap:14px;overflow-y:auto;padding-right:2px}
+.add-form .notice{margin-bottom:0}
+.form-error{display:none;background:#fde3e1;color:var(--bad);border-radius:10px;
+  padding:11px 14px;font-size:14px;line-height:1.5;font-weight:600}
+@media(prefers-color-scheme:dark){.form-error{background:#3d1714;color:#ff9d97}}
+.form-error.show{display:block}
+td .subj .tag{margin-left:6px;vertical-align:middle}
+#toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--navy2);color:#fff;padding:13px 19px;border-radius:12px;font-size:14.5px;font-weight:600;
+  box-shadow:0 14px 34px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:min(520px,92vw);text-align:center;line-height:1.45}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.bottomnav{display:none}
+
+/* ---------- mobile: compact cards, bottom bar ---------- */
+@media(max-width:820px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{display:none}
+  main{padding:0 14px 104px}
+  .topbar{display:flex;align-items:center;gap:11px;background:linear-gradient(90deg,var(--navy),var(--navy2));
+    color:#fff;margin:0 -14px 16px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 13px;position:sticky;top:0;z-index:40}
+  .topbar img{width:38px;height:38px;border-radius:9px}
+  .topbar h1{font-family:"Source Serif 4",serif;font-size:18px;margin:0;line-height:1.1}
+  .topbar p{margin:2px 0 0;font-size:10.5px;color:#b9d2e2;text-transform:uppercase;letter-spacing:.05em}
+  .topbar .status-pill{margin-left:auto}
+  .page-head h2{font-size:24px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stat b{font-size:23px}
+  .doc-card{grid-template-columns:82px 1fr;gap:13px;padding:15px 14px}
+  .thumb{width:82px;height:106px;padding:9px 8px}
+  .doc-actions{grid-column:1/-1;flex-direction:row;min-width:0}
+  .doc-actions .btn{flex:1}
+  table.register{display:none}
+  .file-cards{display:block}
+  .file-card{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--panel);
+    border:0;border-bottom:1px solid var(--line);padding:14px;color:var(--ink)}
+  .file-card:last-child{border-bottom:0}
+  .file-card .fc-main{flex:1;min-width:0}
+  .file-card .fc-subj{font-weight:650;font-size:15px;line-height:1.35}
+  .file-card .fc-no{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);margin-top:3px;word-break:break-all}
+  .filed-row{grid-template-columns:1fr}
+  .filed-actions{justify-content:stretch}
+  .filed-actions .btn{flex:1}
+  .form-grid{grid-template-columns:1fr}
+  .bottomnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:var(--panel);border-top:1px solid var(--line);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    box-shadow:0 -6px 22px rgba(13,59,92,.10)}
+  .bottomnav button{background:none;border:0;color:var(--muted);font-size:11.5px;font-weight:700;
+    display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 7px;position:relative;min-height:56px}
+  .bottomnav button.active{color:var(--navy)}
+  @media(prefers-color-scheme:dark){.bottomnav button.active{color:#8fc7ea}}
+  .bottomnav .badge{position:absolute;top:5px;right:calc(50% - 24px);background:var(--amber);color:#231600;
+    font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+  #toast{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADb0lEQVR4nO3dsW0cRxSA4aPhSIAcqwA1IciNGJArYD2qQIEaMcAmVABjB4odKHFkA/p3b97cfl8By7mZn+9ulwfp6e3HTzf4Wb+sXgB7ExCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASARE8uupV399fjn1+j/t3ecPq5fwIE6cQGPruc1e216ezvjvnjY6HqMo8hmI5PiANho/t91WO9DBAe14HjuueQ5vYSQCIhEQiYBIBERy7p8ydvGQN2L3eUZqAj2s1+eXO/xiCOjBnZ2RgC7hvIYEdBUnNSQgEgFdyBlD6OCAfL3mavw1/loOPyBvYSQCIhEQiYBIBEQiIBIBkQiIREAkAiIREMni70S/+ePb2gU8gO9f3y/86SsnkHoOsXYblwWkngMt3EyfgUjWBGT8HG7VlppAJAIiERCJgEgERCIgEgGRCIhEQCQCItngn7j77fc/Vy9hmb//+rJ6Cf9j+gS6cj23HV7+6IDmb98dDN+E0QExn4BIBEQyOqD59yB3MHwTRgd0G799Z5v/8jd4DjR/E69s+gRiOAGRCIhEQCQCIhEQiYBIBESywYPE4d9nONX8h6jTJ9CV67nt8PJHBzR/++5g+CaMDoj5BEQiIJLRAc2/B7mD4ZswOqDb+O072/yXv8FzoPmbeGXTJxDDCYhEQCQCIhEQiYBIBEQiIJINHiQO/z7Dv13wmef0CbRRPbfdVnuI0QHteB47rrkYHRDzCYhEQCSjA9rxpmbHNRejA7rtdh57rfYQGzwHuuCpbGT6BGI4AZEIiERAJGsC+v71/ZKf+8BWbemyCaShAy3czJVvYRo6xNptXPwcSEO78yGaREAkAiIREMnBAb37/OHYC3Ksww/IBCI5PiBDaKwzjsYEIjklIENooJMO5awJpKFRzjuOp7cfP5106R9en19OvT7/7ezf5NMD+kFG93efN4E7BcSjchdGIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCT/AHY7hiwjHnQPAAAAAElFTkSuQmCC" alt="">
+      <div><h1>IRCA Filing</h1><p>APDCL · IRCA Bongaigaon</p></div>
+    </div>
+    <span class="status-pill" id="statusSide"><span class="dot"></span><span>Not connected</span></span>
+    <nav id="sideNav"></nav>
+    <div class="side-foot">
+      Register: <a href="https://docs.google.com/spreadsheets/d/183ER6LcRe8J6aZ8zG7XM3kYahqjG1Ic_Zu2JZA_n-bg/edit" target="_blank" rel="noopener">IRCA Filing Register</a><br>
+      Folders: <a href="https://drive.google.com/drive/folders/1p4h4YCZ_NURVhYC0GTZFiKdPWKeYZ1VC" target="_blank" rel="noopener">Drive — all files</a>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADb0lEQVR4nO3dsW0cRxSA4aPhSIAcqwA1IciNGJArYD2qQIEaMcAmVABjB4odKHFkA/p3b97cfl8By7mZn+9ulwfp6e3HTzf4Wb+sXgB7ExCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASARE8uupV399fjn1+j/t3ecPq5fwIE6cQGPruc1e216ezvjvnjY6HqMo8hmI5PiANho/t91WO9DBAe14HjuueQ5vYSQCIhEQiYBIBERy7p8ydvGQN2L3eUZqAj2s1+eXO/xiCOjBnZ2RgC7hvIYEdBUnNSQgEgFdyBlD6OCAfL3mavw1/loOPyBvYSQCIhEQiYBIBEQiIBIBkQiIREAkAiIREMni70S/+ePb2gU8gO9f3y/86SsnkHoOsXYblwWkngMt3EyfgUjWBGT8HG7VlppAJAIiERCJgEgERCIgEgGRCIhEQCQCItngn7j77fc/Vy9hmb//+rJ6Cf9j+gS6cj23HV7+6IDmb98dDN+E0QExn4BIBEQyOqD59yB3MHwTRgd0G799Z5v/8jd4DjR/E69s+gRiOAGRCIhEQCQCIhEQiYBIBESywYPE4d9nONX8h6jTJ9CV67nt8PJHBzR/++5g+CaMDoj5BEQiIJLRAc2/B7mD4ZswOqDb+O072/yXv8FzoPmbeGXTJxDDCYhEQCQCIhEQiYBIBEQiIJINHiQO/z7Dv13wmef0CbRRPbfdVnuI0QHteB47rrkYHRDzCYhEQCSjA9rxpmbHNRejA7rtdh57rfYQGzwHuuCpbGT6BGI4AZEIiERAJGsC+v71/ZKf+8BWbemyCaShAy3czJVvYRo6xNptXPwcSEO78yGaREAkAiIREMnBAb37/OHYC3Ksww/IBCI5PiBDaKwzjsYEIjklIENooJMO5awJpKFRzjuOp7cfP5106R9en19OvT7/7ezf5NMD+kFG93efN4E7BcSjchdGIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCT/AHY7hiwjHnQPAAAAAElFTkSuQmCC" alt="">
+      <div><h1>IRCA Filing</h1><p>APDCL · IRCA Bongaigaon</p></div>
+      <span class="status-pill" id="statusTop"><span class="dot"></span><span>Not connected</span></span>
+    </div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<nav class="bottomnav" id="bottomNav" aria-label="Main"></nav>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <h3 id="sheetTitle">Choose file</h3>
+    <p class="sub" id="sheetSub"></p>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="pickSearch" type="search" placeholder="Search by file name, subject or number…" autocomplete="off">
+    </div>
+    <div class="pick-list" id="pickList"></div>
+    <div class="sheet-actions">
+      <button class="btn" id="pickCancel">Cancel</button>
+      <button class="btn primary" id="pickConfirm" disabled>Confirm</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="addOverlay" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+  <div class="sheet">
+    <h3 id="addTitle">Add new file</h3>
+    <p class="sub">For a new file opened in the office, for example Tech-51 or Esst-17. It will appear in the file list with a zero count.</p>
+    <div class="add-form">
+      <div class="notice" id="addModeNote"></div>
+      <div class="field"><label for="newIndex">Index</label>
+        <input id="newIndex" placeholder="e.g. Tech-51" autocomplete="off" autocapitalize="words">
+        <div class="hint">Technical files are Tech-…, Establishment files are Esst-…</div></div>
+      <div class="field"><label for="newSubject">Subject</label>
+        <input id="newSubject" placeholder="e.g. Govt Correspondence" autocomplete="off"></div>
+      <div class="field"><label for="newFileNo">File number</label>
+        <input id="newFileNo" placeholder="e.g. APDCL/LAR/IRCA/BNGN/T-51/…" autocomplete="off">
+        <div class="hint">A starting number is filled in from the index. Complete it exactly as written on the file cover.</div></div>
+      <div class="form-error" id="addError" role="alert"></div>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn" id="addCancel">Cancel</button>
+      <button class="btn primary" id="addSave">Save new file</button>
+    </div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+/* File index as printed on the office list. Printed numbers are kept as-is. */
+var FILES = [
+ {
+  "index": "Tech-1",
+  "subject": "Miscellaneous Technical Reports & Data",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-1/Misc(Tech)",
+  "folderId": "1htxlFoGQOIqtwZpm8QC-vZoDTxb3VhI6",
+  "folderLink": "https://drive.google.com/drive/folders/1htxlFoGQOIqtwZpm8QC-vZoDTxb3VhI6"
+ },
+ {
+  "index": "Tech-2",
+  "subject": "T&C / MTI Report",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-2/T&C",
+  "folderId": "1u4j13EF71Zm_VYjyjYsS7kLnIVnTbRk1",
+  "folderLink": "https://drive.google.com/drive/folders/1u4j13EF71Zm_VYjyjYsS7kLnIVnTbRk1"
+ },
+ {
+  "index": "Tech-3",
+  "subject": "T&C Part-II MTI Report",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-3 T&C/Pt-11",
+  "folderId": "1aOzuAMBDNCLjC-itXKxz4POYlIsgU_Ar",
+  "folderLink": "https://drive.google.com/drive/folders/1aOzuAMBDNCLjC-itXKxz4POYlIsgU_Ar"
+ },
+ {
+  "index": "Tech-4",
+  "subject": "Correspondence With GM",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-4 GM Correspondence",
+  "folderId": "1_dP3Gt2a9KAm4JGbw7bMA3NTtLQyVxBO",
+  "folderLink": "https://drive.google.com/drive/folders/1_dP3Gt2a9KAm4JGbw7bMA3NTtLQyVxBO"
+ },
+ {
+  "index": "Tech-5",
+  "subject": "Part payment Application and Records",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-5 part payment",
+  "folderId": "1cLrJyBj2WECOwhw9tkZy3zmKPYvZahkQ",
+  "folderLink": "https://drive.google.com/drive/folders/1cLrJyBj2WECOwhw9tkZy3zmKPYvZahkQ"
+ },
+ {
+  "index": "Tech-6",
+  "subject": "Enquiry Report",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-6/Enquiry",
+  "folderId": "1vnBBGCTpeMBI_Vj6BoasXSRXwVqym-th",
+  "folderLink": "https://drive.google.com/drive/folders/1vnBBGCTpeMBI_Vj6BoasXSRXwVqym-th"
+ },
+ {
+  "index": "Tech-7",
+  "subject": "DIC Related matters",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-7/DIC",
+  "folderId": "1VsUO1IEXW8vOPDtMu1-zrkAknropPNiQ",
+  "folderLink": "https://drive.google.com/drive/folders/1VsUO1IEXW8vOPDtMu1-zrkAknropPNiQ"
+ },
+ {
+  "index": "Tech-8",
+  "subject": "PDC Letters and Orders",
+  "fileNo": "APDCL/LAR/AM/IRCA/BNGN/T-8/PDC",
+  "folderId": "14SNDI6rjZ1g0MEOY3qUd394Iy8to3CTk",
+  "folderLink": "https://drive.google.com/drive/folders/14SNDI6rjZ1g0MEOY3qUd394Iy8to3CTk"
+ },
+ {
+  "index": "Tech-9",
+  "subject": "TDC Letters and Orders",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-7",
+  "folderId": "1UYZAJ3c0gSlVmGxfwDZtigMWkv57mO7W",
+  "folderLink": "https://drive.google.com/drive/folders/1UYZAJ3c0gSlVmGxfwDZtigMWkv57mO7W"
+ },
+ {
+  "index": "Tech-10",
+  "subject": "Consumer Correspondence Record",
+  "fileNo": "APDCL/LAR/AM/IRCA/BNGN/T-8",
+  "folderId": "1fyLkblTFYEr5u5H0z7j_9jWyuvQbW9IQ",
+  "folderLink": "https://drive.google.com/drive/folders/1fyLkblTFYEr5u5H0z7j_9jWyuvQbW9IQ"
+ },
+ {
+  "index": "Tech-11",
+  "subject": "Load Survey records and documents",
+  "fileNo": "APDCL/LAR/AM/IRCA/BNGN/T-11/Load Survey",
+  "folderId": "12VQYoLSU2mFKzCesVb62PGibLip2C20g",
+  "folderLink": "https://drive.google.com/drive/folders/12VQYoLSU2mFKzCesVb62PGibLip2C20g"
+ },
+ {
+  "index": "Tech-12",
+  "subject": "HVCMS data and records",
+  "fileNo": "APDCL/LAR/IRCA/E-10",
+  "folderId": "1IWnDxOpQtnvX6Qz2TMVF6Z-y8-t2AdkR",
+  "folderLink": "https://drive.google.com/drive/folders/1IWnDxOpQtnvX6Qz2TMVF6Z-y8-t2AdkR"
+ },
+ {
+  "index": "Tech-13",
+  "subject": "IFDF-Air Valley Part-1",
+  "fileNo": "APDCL/LAR/AM/IRCA/BNGN/T-13",
+  "folderId": "1nOkAaC9w3L11OmZ2dbAgvDvlDfb-aR-2",
+  "folderLink": "https://drive.google.com/drive/folders/1nOkAaC9w3L11OmZ2dbAgvDvlDfb-aR-2"
+ },
+ {
+  "index": "Tech-14",
+  "subject": "IFDF-Krishnai Dev Society/Records&Data",
+  "fileNo": "APDCL/LAR/AM/IRCA/BNGN/T-14/IBDF/Krishnai",
+  "folderId": "1Iab4SmQRRJ4tXDZD1NEUSaso0VdU4xaE",
+  "folderLink": "https://drive.google.com/drive/folders/1Iab4SmQRRJ4tXDZD1NEUSaso0VdU4xaE"
+ },
+ {
+  "index": "Tech-15",
+  "subject": "IBDF-Aie Valley Part-II/Records & Data",
+  "fileNo": "APDCL/LAR/AM/BNGN/T-15/IBDF/Aie Valley/pt-II",
+  "folderId": "1eocfpzhmPadui75vKnV9LxMpWHKUZJCR",
+  "folderLink": "https://drive.google.com/drive/folders/1eocfpzhmPadui75vKnV9LxMpWHKUZJCR"
+ },
+ {
+  "index": "Tech-16",
+  "subject": "IBDF-BRVT/Matter.records and documents",
+  "fileNo": "APDCL/LAR/AM/BNGN/T-16/IBDF/BRVT",
+  "folderId": "1cY9yrTiGZiyqXBDNlDfKQUusuLJW42th",
+  "folderLink": "https://drive.google.com/drive/folders/1cY9yrTiGZiyqXBDNlDfKQUusuLJW42th"
+ },
+ {
+  "index": "Tech-17",
+  "subject": "IFDF/BRVT Part-III",
+  "fileNo": "APDCL/LAR/AM/BNGN/T-17/IBDF/BRVT/Pt-III",
+  "folderId": "16G4X1X2mPms78OMTBk_njktE19FHXw13",
+  "folderLink": "https://drive.google.com/drive/folders/16G4X1X2mPms78OMTBk_njktE19FHXw13"
+ },
+ {
+  "index": "Tech-18",
+  "subject": "IBDF-Jinjiram part-I",
+  "fileNo": "APDCL/LAR/AM/BNGN/T-18/IBDF/Jinjiram",
+  "folderId": "1KTBLv0DnYAAJowKmBWBwXbZWOgQcrPA7",
+  "folderLink": "https://drive.google.com/drive/folders/1KTBLv0DnYAAJowKmBWBwXbZWOgQcrPA7"
+ },
+ {
+  "index": "Tech-19",
+  "subject": "IBDF Agreement",
+  "fileNo": "APDCL/LAR/AM/BNGN/T-19/IBDF Agreement",
+  "folderId": "1_f7VvBPDKpo6oMbgxNqctlOES50SPMXs",
+  "folderLink": "https://drive.google.com/drive/folders/1_f7VvBPDKpo6oMbgxNqctlOES50SPMXs"
+ },
+ {
+  "index": "Tech-20",
+  "subject": "Defective Meter payment",
+  "fileNo": "APDCL/LAR/AM/BNGN/T-20/DM Payment",
+  "folderId": "1c-N0de8qyq1JfDpDwwe4npYBnsebCvVV",
+  "folderLink": "https://drive.google.com/drive/folders/1c-N0de8qyq1JfDpDwwe4npYBnsebCvVV"
+ },
+ {
+  "index": "Tech-21",
+  "subject": "Roll Back & Rectification",
+  "fileNo": "APDCL/LAR/AM/BNGN/T-21/Roll Back/Recti",
+  "folderId": "1ZC39_bEesmSmAoqAcuRusq32ouCqwzqT",
+  "folderLink": "https://drive.google.com/drive/folders/1ZC39_bEesmSmAoqAcuRusq32ouCqwzqT"
+ },
+ {
+  "index": "Tech-22",
+  "subject": "IBDF (DTR)",
+  "fileNo": "APDCL/LAR/AM/IRCA/BNGN/T-22/DTR",
+  "folderId": "16gMANduP5F6Ik4qz_hbZswd0wWipI4xf",
+  "folderLink": "https://drive.google.com/drive/folders/16gMANduP5F6Ik4qz_hbZswd0wWipI4xf"
+ },
+ {
+  "index": "Tech-23",
+  "subject": "Instalment",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-23/Installment",
+  "folderId": "1WPi4TvcrUr3E--AnFON_sATTu7PZ9KmG",
+  "folderLink": "https://drive.google.com/drive/folders/1WPi4TvcrUr3E--AnFON_sATTu7PZ9KmG"
+ },
+ {
+  "index": "Tech-24",
+  "subject": "BRVT Hand Over Data",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-24/Hand over",
+  "folderId": "1afDY9ZauO4zSu_MhbQHUGtKN5-9k68G0",
+  "folderLink": "https://drive.google.com/drive/folders/1afDY9ZauO4zSu_MhbQHUGtKN5-9k68G0"
+ },
+ {
+  "index": "Tech-25",
+  "subject": "Pan card",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-25/pan card",
+  "folderId": "1X_KAxoxZI4qIFj-7huB0YGgmSKt28JHm",
+  "folderLink": "https://drive.google.com/drive/folders/1X_KAxoxZI4qIFj-7huB0YGgmSKt28JHm"
+ },
+ {
+  "index": "Tech-26",
+  "subject": "SAP(ERP)",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-26/SAP(ERP)",
+  "folderId": "1pI-i37RpQgyDRstHMIHRcXWGzf9Yet7r",
+  "folderLink": "https://drive.google.com/drive/folders/1pI-i37RpQgyDRstHMIHRcXWGzf9Yet7r"
+ },
+ {
+  "index": "Tech-27",
+  "subject": "IBDF-Jinjiram part-II",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-27/JINJIRAM/Pt-II",
+  "folderId": "1yvwybKjqZS_ZZ021AthXivY62XqzgxfY",
+  "folderLink": "https://drive.google.com/drive/folders/1yvwybKjqZS_ZZ021AthXivY62XqzgxfY"
+ },
+ {
+  "index": "Tech-28",
+  "subject": "Consumer Data for CBDF Scheme",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-28/CBDF/Consumerdata",
+  "folderId": "1o846nYE1umWU_ABCbKMxbWDQ0tOr1bXY",
+  "folderLink": "https://drive.google.com/drive/folders/1o846nYE1umWU_ABCbKMxbWDQ0tOr1bXY"
+ },
+ {
+  "index": "Tech-29",
+  "subject": "Load Sanction records and documents",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-29/Load Sanction",
+  "folderId": "1SVK72hcq8wlh0kbpbzYUYixTxrQf8Xvs",
+  "folderLink": "https://drive.google.com/drive/folders/1SVK72hcq8wlh0kbpbzYUYixTxrQf8Xvs"
+ },
+ {
+  "index": "Tech-30",
+  "subject": "Data of Interest on Load Security to Consumers",
+  "fileNo": "APDCL/LAZ/AM/IRCA/Load Security",
+  "folderId": "1RPc9a5e2ymk33XEHWxyFCCZDS8YokF2E",
+  "folderLink": "https://drive.google.com/drive/folders/1RPc9a5e2ymk33XEHWxyFCCZDS8YokF2E"
+ },
+ {
+  "index": "Tech-31",
+  "subject": "Penalty bill and related Records",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-31/DTR-Penalty",
+  "folderId": "1RvlcTCFG0nV5cvYgjTLELRPxgpzOtKXx",
+  "folderLink": "https://drive.google.com/drive/folders/1RvlcTCFG0nV5cvYgjTLELRPxgpzOtKXx"
+ },
+ {
+  "index": "Tech-32",
+  "subject": "Received Load Security for BESD-I",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-32/Revised_LS",
+  "folderId": "1AeOyQ2ZnYUGD_PKhhByPTLUTRetr5OeT",
+  "folderLink": "https://drive.google.com/drive/folders/1AeOyQ2ZnYUGD_PKhhByPTLUTRetr5OeT"
+ },
+ {
+  "index": "Tech-33",
+  "subject": "Received Load Security for BESD-II, Bijni & ...",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-33/Revised_LS/Pt-II",
+  "folderId": "1lcioeigXt725qqpunyxHTGH2pqSwIcb0",
+  "folderLink": "https://drive.google.com/drive/folders/1lcioeigXt725qqpunyxHTGH2pqSwIcb0"
+ },
+ {
+  "index": "Tech-34",
+  "subject": "MTI Report of T&C",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-34/T&C Report",
+  "folderId": "1HdtCnFg1jRxXm76wl-t5YFBWNa_pFzYs",
+  "folderLink": "https://drive.google.com/drive/folders/1HdtCnFg1jRxXm76wl-t5YFBWNa_pFzYs"
+ },
+ {
+  "index": "Tech-35",
+  "subject": "Data File",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-35/Data",
+  "folderId": "1FAL3bPcU7tqVAWIOuOg4kW5UsmPWiwzw",
+  "folderLink": "https://drive.google.com/drive/folders/1FAL3bPcU7tqVAWIOuOg4kW5UsmPWiwzw"
+ },
+ {
+  "index": "Tech-36",
+  "subject": "MTI Report of Inspection File",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-36/Inspection",
+  "folderId": "1_rSN8i3gnzYwozJ_TZPoukyH9G0zGh4-",
+  "folderLink": "https://drive.google.com/drive/folders/1_rSN8i3gnzYwozJ_TZPoukyH9G0zGh4-"
+ },
+ {
+  "index": "Tech-37",
+  "subject": "HVCMS data and Records",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-37/HVCMS",
+  "folderId": "1TmmeSFrucnq2MNCTLKwHhx7hpRcAOip6",
+  "folderLink": "https://drive.google.com/drive/folders/1TmmeSFrucnq2MNCTLKwHhx7hpRcAOip6"
+ },
+ {
+  "index": "Tech-38",
+  "subject": "Issue TDC notice/orders",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-38/TDC",
+  "folderId": "1i13QyPlmKrhj4TlEDDUPoedS2CjkjSyY",
+  "folderLink": "https://drive.google.com/drive/folders/1i13QyPlmKrhj4TlEDDUPoedS2CjkjSyY"
+ },
+ {
+  "index": "Tech-39",
+  "subject": "Issue PDC notice/orders",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-39/PDC",
+  "folderId": "1oZmzekud4egAtrgx1O4qXHG-seCw8mnC",
+  "folderLink": "https://drive.google.com/drive/folders/1oZmzekud4egAtrgx1O4qXHG-seCw8mnC"
+ },
+ {
+  "index": "Tech-40",
+  "subject": "PDC Bills Recording",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-40/PDC_Bills",
+  "folderId": "17tKJgZOUV4UnWOBSllhI6XnRqf_UK-sU",
+  "folderLink": "https://drive.google.com/drive/folders/17tKJgZOUV4UnWOBSllhI6XnRqf_UK-sU"
+ },
+ {
+  "index": "Tech-41",
+  "subject": "Letter issue - Meter Testing & Replacement",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-41/T&C_Letters",
+  "folderId": "1PbF-pznR0e_PNKCruJHlX9MlKlMjKaFA",
+  "folderLink": "https://drive.google.com/drive/folders/1PbF-pznR0e_PNKCruJHlX9MlKlMjKaFA"
+ },
+ {
+  "index": "Tech-42",
+  "subject": "MTI Photocopies",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-42/Def-Meter & CTPT",
+  "folderId": "1CHVXUd2l9k4BUa70bpXU_2fmiWPH8Lja",
+  "folderLink": "https://drive.google.com/drive/folders/1CHVXUd2l9k4BUa70bpXU_2fmiWPH8Lja"
+ },
+ {
+  "index": "Tech-43",
+  "subject": "MTI Report",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-43/T&C Report/Pt-II",
+  "folderId": "1MqbGdUh0OgAqM6LAhgQvAomAA-LdirAA",
+  "folderLink": "https://drive.google.com/drive/folders/1MqbGdUh0OgAqM6LAhgQvAomAA-LdirAA"
+ },
+ {
+  "index": "Tech-44",
+  "subject": "Bill Reversal Data and records",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-44/Bill Reversal",
+  "folderId": "1j4IP73zigSRmG_HapKoJSadlqwQbe0RW",
+  "folderLink": "https://drive.google.com/drive/folders/1j4IP73zigSRmG_HapKoJSadlqwQbe0RW"
+ },
+ {
+  "index": "Tech-45",
+  "subject": "Voluntary Load Declaration data and records",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-45/Load Declaration",
+  "folderId": "1luoJyILtzI7hUU9mUqfqQ-D3ZcFcqQj7",
+  "folderLink": "https://drive.google.com/drive/folders/1luoJyILtzI7hUU9mUqfqQ-D3ZcFcqQj7"
+ },
+ {
+  "index": "Tech-46",
+  "subject": "Sending Revenue/Consumer related letter to Sub-Divisions",
+  "fileNo": "AGM/IRCA/APDCL/LAR/S-01",
+  "folderId": "1C5mR0c_6uYKo8ZRGxujrOvdbYl3nLylg",
+  "folderLink": "https://drive.google.com/drive/folders/1C5mR0c_6uYKo8ZRGxujrOvdbYl3nLylg"
+ },
+ {
+  "index": "Tech-47",
+  "subject": "MTI Photocopies Pt-II",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-47/Def-Mtr&CTPT/Pt-II",
+  "folderId": "1C46Ur7EIL-UszuCa0_404_577UwBDNRQ",
+  "folderLink": "https://drive.google.com/drive/folders/1C46Ur7EIL-UszuCa0_404_577UwBDNRQ"
+ },
+ {
+  "index": "Tech-48",
+  "subject": "Material Purchase",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-48/Material",
+  "folderId": "1acHALJ2U9WeU5XJ26hdzBGvDXtLblNjv",
+  "folderLink": "https://drive.google.com/drive/folders/1acHALJ2U9WeU5XJ26hdzBGvDXtLblNjv"
+ },
+ {
+  "index": "Tech-49",
+  "subject": "Load Security Refund",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-49/Load Security Refund",
+  "folderId": "1Nu8ub46OMIXWDFdUcjKlax-paMBDH9vH",
+  "folderLink": "https://drive.google.com/drive/folders/1Nu8ub46OMIXWDFdUcjKlax-paMBDH9vH"
+ },
+ {
+  "index": "Tech-50",
+  "subject": "Govt Correspondence",
+  "fileNo": "APDCL/LAR/IRCA/BNGN/T-50/Govt Correspondence",
+  "folderId": "1I-H0fIh5TpYzBzVYK1MGxiJvOjS_Afxv",
+  "folderLink": "https://drive.google.com/drive/folders/1I-H0fIh5TpYzBzVYK1MGxiJvOjS_Afxv"
+ },
+ {
+  "index": "Esst-1",
+  "subject": "Boards Circular",
+  "fileNo": "APDCL(LAR)AM/IRCA/BNGN/E-1/Circular",
+  "folderId": "1FSZAY982sLlBRifdzlX1_RaPVBv5GH8v",
+  "folderLink": "https://drive.google.com/drive/folders/1FSZAY982sLlBRifdzlX1_RaPVBv5GH8v"
+ },
+ {
+  "index": "Esst-2",
+  "subject": "ACR & Charge Handing/Taking over Report",
+  "fileNo": "APDCL(LAR)AM/IRCA/ACR& Charge Report",
+  "folderId": "1oN5p6Nlx0kMESMZDRX49log_mZNVjiya",
+  "folderLink": "https://drive.google.com/drive/folders/1oN5p6Nlx0kMESMZDRX49log_mZNVjiya"
+ },
+ {
+  "index": "Esst-3",
+  "subject": "Telephone Bill",
+  "fileNo": "APDCL(LAR)AM/IRCA/BNGN/E-3/Tele Bill",
+  "folderId": "14s3TQYDPKtFPi4QwUWzXkl81I3WhaMfs",
+  "folderLink": "https://drive.google.com/drive/folders/14s3TQYDPKtFPi4QwUWzXkl81I3WhaMfs"
+ },
+ {
+  "index": "Esst-4",
+  "subject": "Received Correspondences",
+  "fileNo": "APDCL(LAR)AM/IRCA/BNGN/E-4/Rcvd-Corres",
+  "folderId": "1Yg8EkD7RC9yz6Ktd51YVy9pVl1Cx-7iT",
+  "folderLink": "https://drive.google.com/drive/folders/1Yg8EkD7RC9yz6Ktd51YVy9pVl1Cx-7iT"
+ },
+ {
+  "index": "Esst-5",
+  "subject": "Hire Vehicle Bill",
+  "fileNo": "APDCL(LAR)AM/IRCA/BNGN/E-5/Hire Vehicle",
+  "folderId": "1nSU6afUgsHYHh8SBfDifHJtZMnbujx5J",
+  "folderLink": "https://drive.google.com/drive/folders/1nSU6afUgsHYHh8SBfDifHJtZMnbujx5J"
+ },
+ {
+  "index": "Esst-6",
+  "subject": "Monthly Pay Bill",
+  "fileNo": "APDCL(LAR)AM/IRCA/BNGN/E-6/Pay Bill",
+  "folderId": "1m2D5o-ttT_m8t2Ty-LRTou4X5Kh8wvZC",
+  "folderLink": "https://drive.google.com/drive/folders/1m2D5o-ttT_m8t2Ty-LRTou4X5Kh8wvZC"
+ },
+ {
+  "index": "Esst-7",
+  "subject": "Mobile phone Bill",
+  "fileNo": "APDCL(LAR)AM/IRCA/BNGN/E-7 MobBill",
+  "folderId": "1W0hOEQFTgMM1KailR093AZ9FlDzx29Rz",
+  "folderLink": "https://drive.google.com/drive/folders/1W0hOEQFTgMM1KailR093AZ9FlDzx29Rz"
+ },
+ {
+  "index": "Esst-8",
+  "subject": "Office Order/Notice/Circular",
+  "fileNo": "APDCL(LAR)AM/IRCA/BNGN/E-8 Circular",
+  "folderId": "1fdTVQvpanbOCOtZ7FcZU4cCjQ1QK92BL",
+  "folderLink": "https://drive.google.com/drive/folders/1fdTVQvpanbOCOtZ7FcZU4cCjQ1QK92BL"
+ },
+ {
+  "index": "Esst-9",
+  "subject": "Email records and documents",
+  "fileNo": "APDCL(LAR)AM/IRCA/BNGN/E-9 Em...",
+  "folderId": "132i2yVx2KQ_NakkBk5_LPYsFVoilAp3H",
+  "folderLink": "https://drive.google.com/drive/folders/132i2yVx2KQ_NakkBk5_LPYsFVoilAp3H"
+ },
+ {
+  "index": "Esst-10",
+  "subject": "Budget Statements",
+  "fileNo": "APDCL(LAR)AM/IRCA/BNGN/E-10 Budget",
+  "folderId": "1-hpXQAlE0EOYurunEodbuTAGdiCG2EyC",
+  "folderLink": "https://drive.google.com/drive/folders/1-hpXQAlE0EOYurunEodbuTAGdiCG2EyC"
+ },
+ {
+  "index": "Esst-11",
+  "subject": "Discom (Chairman/MD)",
+  "fileNo": "APDCL(LAR)AM/IRCA/BNGN/E-11/Discom",
+  "folderId": "1v2efKdC2G_75m2QcmvNZ2P9usW01picA",
+  "folderLink": "https://drive.google.com/drive/folders/1v2efKdC2G_75m2QcmvNZ2P9usW01picA"
+ },
+ {
+  "index": "Esst-12",
+  "subject": "Correspondence 2/Issue Letters",
+  "fileNo": "APDCL(LAR)AM/IRCA/BNGN/E-12",
+  "folderId": "19RejBgJFhKGX2fRrmKTQmpLRu62zbFLP",
+  "folderLink": "https://drive.google.com/drive/folders/19RejBgJFhKGX2fRrmKTQmpLRu62zbFLP"
+ },
+ {
+  "index": "Esst-13",
+  "subject": "Office Stationery",
+  "fileNo": "APDCL(LAR)AM/IRCA/BNGN/E-13",
+  "folderId": "10oxH8sJDIW-Ehi0DnXhbNbf6T60pDMxY",
+  "folderLink": "https://drive.google.com/drive/folders/10oxH8sJDIW-Ehi0DnXhbNbf6T60pDMxY"
+ },
+ {
+  "index": "Esst-14",
+  "subject": "Life Certificate related Documents",
+  "fileNo": "APDCL(LAR)AM/IRCA/BNGN/14 Life Certificate",
+  "folderId": "1MUWOvsybyZr72Ams0-wAa9zhU1bCWwz7",
+  "folderLink": "https://drive.google.com/drive/folders/1MUWOvsybyZr72Ams0-wAa9zhU1bCWwz7"
+ },
+ {
+  "index": "Esst-15",
+  "subject": "Computer",
+  "fileNo": "APDCL(LAR)AM/IRCA/BNGN/Computer/E-15",
+  "folderId": "1jp5UsYbg1O3Tt6aaQLpp3L58k3jZ8ugf",
+  "folderLink": "https://drive.google.com/drive/folders/1jp5UsYbg1O3Tt6aaQLpp3L58k3jZ8ugf"
+ },
+ {
+  "index": "Esst-16",
+  "subject": "Earned Leave & Casual Leave",
+  "fileNo": "APDCL(LAR)AM/IRCA/BNGN/E-16 C/Leave / E-Leave",
+  "folderId": "1eovQ3pLO_-7EpamUaK10y1tN_Gor9km8",
+  "folderLink": "https://drive.google.com/drive/folders/1eovQ3pLO_-7EpamUaK10y1tN_Gor9km8"
+ }
+];
+var REGISTER_URL = 'https://docs.google.com/spreadsheets/d/183ER6LcRe8J6aZ8zG7XM3kYahqjG1Ic_Zu2JZA_n-bg/edit';
+var ROOT_FOLDER_URL = 'https://drive.google.com/drive/folders/1p4h4YCZ_NURVhYC0GTZFiKdPWKeYZ1VC';
+
+/* Sample entries, shown only until the office link is connected in Settings. */
+var SAMPLE_INBOX = [
+  {id:'s1', sample:true, title:'Temporary disconnection — fixed charges and surcharge to continue',
+   letterNo:'APDCL(LAR)AM/IRCA/TDC/2026/—', docDate:'17 Dec 2026', received:'18 Dec 2026, 9:42 am',
+   via:'WhatsApp group', type:'PDF', suggested:'Tech-9',
+   why:'Subject and body are about a connection already in TDC and the charges that continue.'},
+  {id:'s2', sample:true, title:'Meter testing report — sample HT consumer',
+   letterNo:'T&C report (sample)', docDate:'16 Dec 2026', received:'18 Dec 2026, 10:05 am',
+   via:'WhatsApp group', type:'JPG', suggested:'Tech-2',
+   why:'It is a T&C / MTI testing report. The photo will be saved as a PDF when approved.'},
+  {id:'s3', sample:true, title:'Casual leave application — sample',
+   letterNo:'Leave application (sample)', docDate:'18 Dec 2026', received:'18 Dec 2026, 10:31 am',
+   via:'WhatsApp group', type:'JPG', suggested:'Esst-16',
+   why:'Subject is a leave application. The photo will be saved as a PDF when approved.'},
+  {id:'s4', sample:true, title:'Scanned letter — subject not clear',
+   letterNo:'Not readable', docDate:'—', received:'18 Dec 2026, 11:12 am',
+   via:'WhatsApp group', type:'JPG', suggested:null,
+   why:'The subject line could not be read clearly, so this one is kept for your pick. Nothing is filed on a guess.'}
+];
+var SAMPLE_FILED = [
+  {id:'f1', sample:true, fileIndex:'Tech-9', title:'TDC letter — sample entry', letterNo:'Sample / 001', docDate:'15 Dec 2026', type:'PDF'},
+  {id:'f2', sample:true, fileIndex:'Tech-8', title:'PDC order — sample entry', letterNo:'Sample / 002', docDate:'12 Dec 2026', type:'PDF'},
+  {id:'f3', sample:true, fileIndex:'Tech-2', title:'T&C report — sample entry', letterNo:'Sample / 003', docDate:'11 Dec 2026', type:'PDF'},
+  {id:'f4', sample:true, fileIndex:'Esst-8', title:'Office order — sample entry', letterNo:'Sample / 004', docDate:'10 Dec 2026', type:'PDF'},
+  {id:'f5', sample:true, fileIndex:'Esst-4', title:'Received correspondence — sample entry', letterNo:'Sample / 005', docDate:'09 Dec 2026', type:'PDF'},
+  {id:'f6', sample:true, fileIndex:'Tech-41', title:'Meter testing letter — sample entry', letterNo:'Sample / 006', docDate:'08 Dec 2026', type:'PDF'}
+];
+
+var state = {
+  view:'inbox', fileDetail:null, fileFilter:'all', fileSearch:'',
+  inbox: SAMPLE_INBOX.slice(), filed: SAMPLE_FILED.slice(),
+  scriptUrl:'', connected:false, busy:false, installPrompt:null,
+  uploadFile:null, uploadPreview:null
+};
+try { state.scriptUrl = localStorage.getItem('ircaFilingScriptUrl') || ''; } catch(e) {}
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function fileByIndex(idx){ for(var i=0;i<FILES.length;i++) if(FILES[i].index===idx) return FILES[i]; return null; }
+function countFor(idx){ return state.filed.filter(function(d){return d.fileIndex===idx;}).length; }
+function seriesRank(idx){
+  if(idx.indexOf('Tech-')===0) return 0;
+  if(idx.indexOf('Esst-')===0) return 1;
+  return 2;
+}
+function indexNumber(idx){
+  var m = /-(\d+)$/.exec(idx); return m ? parseInt(m[1],10) : 0;
+}
+function normalizeFileEntry(raw, fallback){
+  raw = raw || {}; fallback = fallback || {};
+  var folderId = raw.folderId || fallback.folderId || null;
+  var folderLink = raw.folderLink || raw.folderUrl || raw.driveLink || raw.url ||
+    fallback.folderLink || (folderId ? 'https://drive.google.com/drive/folders/'+folderId : null);
+  return {
+    index: raw.index || fallback.index,
+    subject: raw.subject || fallback.subject,
+    fileNo: raw.fileNo || raw.fileNumber || fallback.fileNo,
+    folderId: folderId,
+    folderLink: folderLink,
+    localOnly: !!fallback.localOnly && !folderLink
+  };
+}
+function insertFileEntry(entry){
+  var existing = fileByIndex(entry.index);
+  if(existing){
+    for(var k in entry) if(entry[k]!=null) existing[k]=entry[k];
+    if(existing.folderLink) existing.localOnly=false;
+    return existing;
+  }
+  var pos = FILES.length;
+  for(var i=0;i<FILES.length;i++){
+    var r = seriesRank(FILES[i].index), er = seriesRank(entry.index);
+    if(r>er || (r===er && indexNumber(FILES[i].index)>indexNumber(entry.index))){ pos=i; break; }
+  }
+  FILES.splice(pos,0,entry);
+  return entry;
+}
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show');},3600); }
+
+var ICONS = {
+  inbox:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg>',
+  files:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>',
+  upload:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>',
+  settings:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>',
+  search:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+};
+var NAV = [
+  {id:'inbox', label:'Inbox'}, {id:'files', label:'Files'},
+  {id:'upload', label:'Upload'}, {id:'settings', label:'Settings'}
+];
+function renderNav(){
+  var badge = state.inbox.length ? '<span class="badge">'+state.inbox.length+'</span>' : '';
+  $('sideNav').innerHTML = NAV.map(function(n){
+    return '<button class="navbtn'+(state.view===n.id||(n.id==='files'&&state.view==='file')?' active':'')+
+      '" data-nav="'+n.id+'">'+ICONS[n.id]+esc(n.label)+(n.id==='inbox'?badge:'')+'</button>';
+  }).join('');
+  $('bottomNav').innerHTML = NAV.map(function(n){
+    return '<button class="'+(state.view===n.id||(n.id==='files'&&state.view==='file')?'active':'')+
+      '" data-nav="'+n.id+'">'+ICONS[n.id]+esc(n.label)+(n.id==='inbox'?badge:'')+'</button>';
+  }).join('');
+  var pills = document.querySelectorAll('.status-pill');
+  for(var i=0;i<pills.length;i++){
+    pills[i].classList.toggle('on', state.connected);
+    pills[i].querySelector('span:last-child').textContent = state.connected ? 'Connected' : 'Not connected';
+  }
+}
+function go(view){ state.view=view; if(view!=='file') state.fileDetail=null; render(); window.scrollTo(0,0); }
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-nav]'); if(b) go(b.getAttribute('data-nav'));
+});
+
+function statsHtml(){
+  var need = state.inbox.filter(function(d){return !d.suggested;}).length;
+  return '<div class="stats">'+
+    '<div class="stat amber"><b>'+state.inbox.length+'</b><span>Waiting in inbox</span></div>'+
+    '<div class="stat"><b>'+need+'</b><span>Need your pick</span></div>'+
+    '<div class="stat"><b>'+state.filed.length+'</b><span>Documents filed</span></div>'+
+    '<div class="stat"><b>'+FILES.length+'</b><span>Office files</span></div></div>';
+}
+function sampleNotice(){
+  if(state.connected) return '';
+  return '<div class="notice"><b>Sample entries.</b> The office link is not connected yet, so the inbox below '+
+    'shows sample entries only. The full list of '+FILES.length+' files is real. Paste the office link in '+
+    '<a href="#" data-nav="settings">Settings</a> to load the actual register.</div>';
+}
+function thumbHtml(doc){
+  if(doc.preview && /^(data:image\/|https:\/\/)/.test(doc.preview)) return '<div class="thumb"><img src="'+esc(doc.preview)+'" alt="Document preview"><span class="th-type">'+esc(doc.type)+'</span></div>';
+  return '<div class="thumb"><div class="th-head">APDCL · IRCA Bongaigaon</div>'+
+    '<div class="th-sub">'+esc(doc.title)+'</div>'+
+    '<div class="ln"></div><div class="ln m"></div><div class="ln"></div><div class="ln s"></div>'+
+    '<div class="ln m"></div><div class="ln"></div><span class="th-type">'+esc(doc.type)+'</span></div>';
+}
+
+function renderInbox(){
+  var cards = state.inbox.map(function(d){
+    var f = d.suggested ? fileByIndex(d.suggested) : null;
+    var suggest = f
+      ? '<div class="suggest"><span class="lbl">Suggested file</span><br>'+
+        '<span class="tag idx">'+esc(f.index)+'</span> <b>'+esc(f.subject)+'</b>'+
+        '<div class="why">'+esc(d.why||'')+'</div></div>'
+      : '<div class="suggest"><span class="tag need">Needs your pick</span>'+
+        '<div class="why" style="margin-top:6px">'+esc(d.why||'Subject not clear. Please choose the file.')+'</div></div>';
+    var actions = f
+      ? '<button class="btn good" data-approve="'+esc(d.id)+'">Approve &amp; file</button>'+
+        '<button class="btn" data-change="'+esc(d.id)+'">Change file</button>'
+      : '<button class="btn amber" data-change="'+esc(d.id)+'">Choose file</button>';
+    return '<article class="doc-card">'+thumbHtml(d)+
+      '<div class="doc-main">'+(d.sample?'<span class="tag sample">Sample</span> ':'')+
+      '<span class="tag">'+esc(d.via||'Received')+'</span>'+
+      '<h3>'+esc(d.title)+'</h3>'+
+      '<div class="doc-meta">Letter / ref: <span class="mono">'+esc(d.letterNo||'—')+'</span> · Dated '+esc(d.docDate||'—')+
+      '<br>Received '+esc(d.received||'—')+' · '+esc(d.type)+(d.type==='JPG'?' — will be saved as PDF':' — saved as received')+'</div>'+
+      suggest+'</div><div class="doc-actions">'+actions+'</div></article>';
+  }).join('');
+  return '<div class="page-head"><div><h2>Inbox</h2>'+
+    '<p>New letters received on the WhatsApp group. Check the suggested file, then approve — or change the file before it is saved.</p></div>'+
+    '<div class="spacer"></div><button class="btn" id="refreshBtn">Refresh</button></div>'+
+    statsHtml()+sampleNotice()+
+    '<section class="panel">'+(cards || '<div class="empty"><b>Inbox is clear</b>Nothing is waiting. New letters from the WhatsApp group will appear here.</div>')+'</section>';
+}
+
+function filteredFiles(){
+  var q = state.fileSearch.trim().toLowerCase();
+  return FILES.filter(function(f){
+    if(state.fileFilter==='tech' && f.index.indexOf('Tech-')!==0) return false;
+    if(state.fileFilter==='esst' && f.index.indexOf('Esst-')!==0) return false;
+    if(!q) return true;
+    return (f.index+' '+f.subject+' '+f.fileNo).toLowerCase().indexOf(q)>-1;
+  });
+}
+function renderFiles(){
+  var list = filteredFiles();
+  var techCount = FILES.filter(function(f){return f.index.indexOf('Tech-')===0;}).length;
+  var esstCount = FILES.filter(function(f){return f.index.indexOf('Esst-')===0;}).length;
+  var rows = list.map(function(f){
+    var c = countFor(f.index);
+    return '<tr data-open-file="'+esc(f.index)+'"><td><span class="tag idx">'+esc(f.index)+'</span></td>'+
+      '<td><div class="subj">'+esc(f.subject)+
+        (f.localOnly?' <span class="tag sample">Not yet saved</span>':'')+
+        '</div><div class="fno">'+esc(f.fileNo)+'</div></td>'+
+      '<td><span class="count-pill'+(c?' has':'')+'">'+c+'</span></td>'+
+      '<td>'+(f.folderLink
+        ? '<a href="'+esc(f.folderLink)+'" target="_blank" rel="noopener" data-stop>Drive folder</a>'
+        : '<span style="color:var(--muted);font-size:13px">'+(f.localOnly?'No folder yet':'—')+'</span>')+'</td>'+
+      '<td><button class="btn small" data-open-file="'+esc(f.index)+'">Open</button></td></tr>';
+  }).join('');
+  var cards = list.map(function(f){
+    var c = countFor(f.index);
+    return '<button class="file-card" data-open-file="'+esc(f.index)+'"><span class="tag idx">'+esc(f.index)+'</span>'+
+      '<span class="fc-main"><span class="fc-subj">'+esc(f.subject)+'</span>'+
+      '<span class="fc-no" style="display:block">'+esc(f.fileNo)+'</span>'+
+      (f.localOnly?'<span class="tag sample" style="margin-top:5px">Not yet saved</span>':'')+'</span>'+
+      '<span class="count-pill'+(c?' has':'')+'">'+c+'</span></button>';
+  }).join('');
+  function seg(id,label){ return '<button data-filter="'+id+'" class="'+(state.fileFilter===id?'active':'')+'">'+label+'</button>'; }
+  return '<div class="page-head"><div><h2>Office files</h2>'+
+    '<p>All '+FILES.length+' files — '+techCount+' Technical and '+esstCount+' Establishment — with file numbers exactly as printed on the office list. Tap a file to see its documents.</p></div>'+
+    '<div class="spacer"></div><button class="btn primary" data-add-file>+ Add new file</button></div>'+
+    '<div class="toolbar"><div class="search">'+ICONS.search+
+    '<input id="fileSearch" type="search" placeholder="Search subject, file or number…" value="'+esc(state.fileSearch)+'" autocomplete="off"></div>'+
+    '<div class="seg">'+seg('all','All '+FILES.length)+seg('tech','Technical')+seg('esst','Establishment')+'</div></div>'+
+    '<section class="panel"><table class="register"><thead><tr><th>File</th><th>Subject &amp; file number</th>'+
+    '<th>Documents</th><th>Folder</th><th></th></tr></thead><tbody>'+
+    (rows||'<tr><td colspan="5"><div class="empty"><b>No file matches</b>Try a different search.</div></td></tr>')+
+    '</tbody></table><div class="file-cards">'+
+    (cards||'<div class="empty"><b>No file matches</b>Try a different search.</div>')+'</div></section>'+
+    '<div class="note-box"><b>Note on printed numbers — kept as printed, not changed:</b> '+
+    'Tech-9 (TDC Letters and Orders) is printed with file number ending <span class="mono">T-7</span>, the same as Tech-7. '+
+    'Tech-10 (Consumer Correspondence Record) is printed as <span class="mono">T-8</span>, the same as Tech-8. '+
+    'Tech-12 (HVCMS data and records) is printed as <span class="mono">E-10</span>, which is also Esst-10. '+
+    'Please check these three against the file covers.</div>';
+}
+
+function renderFileDetail(){
+  var f = fileByIndex(state.fileDetail);
+  if(!f) return renderFiles();
+  var docs = state.filed.filter(function(d){return d.fileIndex===f.index;});
+  var rows = docs.map(function(d){
+    return '<div class="filed-row"><div>'+(d.sample?'<span class="tag sample">Sample</span> ':'')+
+      '<span class="tag filed">Filed</span> <span class="tag">'+esc(d.type)+'</span>'+
+      '<h4>'+esc(d.title)+'</h4><div class="doc-meta">Letter / ref: <span class="mono">'+esc(d.letterNo||'—')+
+      '</span> · Dated '+esc(d.docDate||'—')+'</div></div>'+
+      '<div class="filed-actions">'+
+      (d.driveLink?'<a class="btn small" href="'+esc(d.driveLink)+'" target="_blank" rel="noopener">Open document</a>':'')+
+      '<button class="btn small" data-correct="'+esc(d.id)+'">Change file</button></div></div>';
+  }).join('');
+  return '<button class="backlink" data-nav="files">← All files</button>'+
+    '<div class="page-head"><div><h2><span class="tag idx" style="font-size:15px;vertical-align:middle">'+esc(f.index)+'</span> '+esc(f.subject)+'</h2>'+
+    '<p class="mono" style="font-size:13px">'+esc(f.fileNo)+'</p></div><div class="spacer"></div>'+
+    (f.folderLink?'<a class="btn" href="'+esc(f.folderLink)+'" target="_blank" rel="noopener">Open Drive folder</a>':'')+'</div>'+
+    (f.localOnly?'<div class="notice"><b>Not yet saved.</b> This file is in this list only. No Drive folder or Sheet row has been created for it yet — connect the office link in Settings, then add it again there to create both.</div>':'')+
+    sampleNotice()+
+    '<section class="panel">'+(rows||'<div class="empty"><b>No documents filed yet</b>Documents approved into '+esc(f.index)+' will be listed here, newest first.</div>')+'</section>'+
+    '<div class="note-box">Filed in the wrong file? Use <b>Change file</b> on the document. It will be moved to the correct Drive folder and the register will be updated.</div>';
+}
+
+function renderUpload(){
+  var opts = '<option value="">Leave for checking — decide from the subject</option>'+
+    FILES.map(function(f){return '<option value="'+esc(f.index)+'">'+esc(f.index)+' — '+esc(f.subject)+'</option>';}).join('');
+  return '<div class="page-head"><div><h2>Upload a document</h2>'+
+    '<p>The usual way is the WhatsApp group. Use this only when a letter is already on this phone or computer. JPG photos are saved as PDF.</p></div></div>'+
+    sampleNotice()+
+    '<section class="panel pad"><div class="drop" id="dropZone"><b>Choose a JPG or PDF</b>'+
+    '<p>Tap below, or drag the file here on a computer.</p>'+
+    '<label class="btn primary" for="uploadInput" style="min-height:44px">Choose file</label>'+
+    '<input id="uploadInput" type="file" accept=".jpg,.jpeg,.pdf,image/jpeg,application/pdf" hidden>'+
+    '<div id="uploadName" style="margin-top:14px;font-weight:700"></div></div>'+
+    '<div class="form-grid" style="margin-top:18px">'+
+    '<div class="field"><label for="upTitle">Subject / title</label><input id="upTitle" placeholder="e.g. TDC letter — consumer name">'+
+    '<div class="hint">Write the subject as on the letter. It helps in placing the document in the right file.</div></div>'+
+    '<div class="field"><label for="upLetter">Letter number (if any)</label><input id="upLetter" placeholder="e.g. APDCL(LAR)AM/IRCA/…"></div>'+
+    '<div class="field"><label for="upDate">Letter date</label><input id="upDate" type="date"></div>'+
+    '<div class="field"><label for="upFile">File</label><select id="upFile">'+opts+'</select>'+
+    '<div class="hint">Leave the first option if you want it checked from the subject and kept in the inbox for your approval.</div></div>'+
+    '</div><div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">'+
+    '<button class="btn amber" id="uploadBtn" style="min-height:46px;padding:10px 22px">Send for filing</button></div></section>';
+}
+
+function renderSettings(){
+  return '<div class="page-head"><div><h2>Settings</h2>'+
+    '<p>Connect this page to the office register. One link is all that is needed.</p></div></div>'+
+    '<section class="panel pad"><h3>Office link</h3>'+
+    '<p>Paste the web-app link of the office script here. After connecting, the inbox and filed documents will load from the '+
+    '<a href="'+REGISTER_URL+'" target="_blank" rel="noopener">IRCA Filing Register</a> sheet, approvals will save into the Drive folders, '+
+    'and a change of file will move the document and update the register.</p>'+
+    '<div class="field"><label for="scriptUrl">Office script web-app link</label>'+
+    '<input id="scriptUrl" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec" value="'+esc(state.scriptUrl)+'">'+
+    '<div class="hint">Status: <b>'+(state.connected?'Connected — register loaded.':'Not connected — sample entries are shown.')+'</b></div></div>'+
+    '<div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">'+
+    '<button class="btn primary" id="connectBtn">Save &amp; connect</button>'+
+    '<button class="btn" id="disconnectBtn">Remove link</button>'+
+    '<button class="btn" id="installBtn">Install on this device</button></div>'+
+    '<details><summary>How the office link is used</summary>'+
+    '<p>The page sends only these requests to the link you paste:</p><pre>'+
+    'GET  ?action=state\n     → { inbox: [...], documents: [...] }\n\n'+
+    'POST { action:"approve", id, fileIndex }\n     → file the inbox document into that file\n\n'+
+    'POST { action:"move", id, fromIndex, toIndex }\n     → move a filed document to another file\n       (Drive folder + register row updated)\n\n'+
+    'POST { action:"upload", name, mimeType, dataBase64,\n       title, letterNo, docDate, fileIndex }\n     → save an uploaded JPG (as PDF) or PDF\n\n'+
+    'POST { action:"addFile", index, subject, fileNo }\n'+
+    '     → create the Drive folder under IRCA Filing\n'+
+    '       and add the row to the Files tab;\n'+
+    '       returns the new file with its folder link</pre>'+
+    '<p>Each document carries: <code>id, title, letterNo, docDate, received, via, type, suggested, why, fileIndex, driveLink</code>.</p></details>'+
+    '</section>'+
+    '<section class="panel pad" style="margin-top:16px"><h3>How filing works</h3><ol class="steps">'+
+    '<li>Send the JPG or PDF to the filing WhatsApp group.</li>'+
+    '<li>It reaches the <a href="'+REGISTER_URL+'" target="_blank" rel="noopener">IRCA Filing Register</a> and appears in the Inbox here.</li>'+
+    '<li>The subject is read and a file is suggested. If the subject is not clear, it waits for your pick — nothing is filed on a guess.</li>'+
+    '<li>On approval, a JPG is saved as a PDF in that file\u2019s Drive folder; a PDF is saved as received.</li>'+
+    '<li>Wrong file later? Open the file, use <b>Change file</b> — the document moves and the register is corrected.</li>'+
+    '<li>New file opened in the office? Use <b>Add new file</b> in Files to create its Drive folder and register row.</li></ol>'+
+    '<p>All '+FILES.filter(function(f){return !!f.folderLink;}).length+' folders are under <a href="'+ROOT_FOLDER_URL+'" target="_blank" rel="noopener">Drive — IRCA Filing</a>.</p></section>'+
+    '<section class="panel pad" style="margin-top:16px"><h3>Install on phone / computer</h3>'+
+    '<p>On the phone: open this page in the browser, tap the menu, then <b>Add to Home screen</b>. '+
+    'On the office computer: use the install icon in the address bar, or the <b>Install on this device</b> button above when it is offered. '+
+    'It then opens like a regular app, with a wide register view on the computer and a compact list on the phone.</p></section>';
+}
+
+function render(){
+  renderNav();
+  var v = state.view;
+  $('view').innerHTML = v==='inbox' ? renderInbox()
+    : v==='files' ? renderFiles()
+    : v==='file' ? renderFileDetail()
+    : v==='upload' ? renderUpload() : renderSettings();
+  bindView();
+}
+
+/* ---------- office link (register sheet + Drive folders) ---------- */
+function apiGet(){
+  return fetch(state.scriptUrl + (state.scriptUrl.indexOf('?')>-1?'&':'?') + 'action=state')
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
+}
+function apiPost(payload){
+  /* text/plain keeps the request simple for the office script (no pre-flight). */
+  return fetch(state.scriptUrl, {method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json().catch(function(){return {ok:true};}); })
+    .then(function(j){ if(j && j.ok===false) throw new Error(j.error||'The office link refused the request.'); return j; });
+}
+function connect(showToast){
+  if(!state.scriptUrl){ state.connected=false; render(); return Promise.resolve(false); }
+  return apiGet().then(function(data){
+    state.inbox = Array.isArray(data.inbox) ? data.inbox : [];
+    state.filed = Array.isArray(data.documents) ? data.documents : [];
+    if(Array.isArray(data.files)) data.files.forEach(function(raw){
+      if(raw && raw.index) insertFileEntry(normalizeFileEntry(raw));
+    });
+    state.connected = true; render();
+    if(showToast) toast('Connected. Register loaded — '+state.inbox.length+' in inbox, '+state.filed.length+' filed.');
+    return true;
+  }).catch(function(err){
+    state.connected=false; render();
+    if(showToast) toast('Could not connect. Check the link and try again. ('+err.message+')');
+    return false;
+  });
+}
+
+/* ---------- filing actions ---------- */
+function fileDocument(doc, fileIndex){
+  var f = fileByIndex(fileIndex);
+  var done = function(){
+    state.inbox = state.inbox.filter(function(d){return d.id!==doc.id;});
+    state.filed.unshift({id:doc.id, sample:doc.sample, fileIndex:fileIndex, title:doc.title,
+      letterNo:doc.letterNo, docDate:doc.docDate, type:'PDF', driveLink:doc.driveLink||null});
+    render();
+    toast('Filed in '+f.index+' — '+f.subject+(state.connected?'':' (sample — connect in Settings for actual filing)'));
+  };
+  if(state.connected && !doc.sample){
+    state.busy=true;
+    apiPost({action:'approve', id:doc.id, fileIndex:fileIndex, folderId:f.folderId})
+      .then(done).catch(function(e){ toast('Not filed: '+e.message); })
+      .then(function(){ state.busy=false; });
+  } else done();
+}
+function moveDocument(doc, toIndex){
+  var from = fileByIndex(doc.fileIndex), to = fileByIndex(toIndex);
+  if(!to || doc.fileIndex===toIndex) return;
+  var done = function(){
+    doc.fileIndex = toIndex; render();
+    toast('Moved from '+from.index+' to '+to.index+' — '+to.subject+
+      (state.connected?' Register updated.':' (sample — connect in Settings for the actual move)'));
+  };
+  if(state.connected && !doc.sample){
+    apiPost({action:'move', id:doc.id, fromIndex:doc.fileIndex, toIndex:toIndex,
+             fromFolderId:from.folderId, toFolderId:to.folderId})
+      .then(done).catch(function(e){ toast('Not moved: '+e.message); });
+  } else done();
+}
+
+/* ---------- add new file ---------- */
+function addFileError(msg){
+  var e=$('addError'); e.textContent=msg||''; e.classList.toggle('show', !!msg);
+}
+function openAddFile(){
+  $('newIndex').value=''; $('newSubject').value='';
+  var no=$('newFileNo'); no.value=''; no.dataset.auto='';
+  addFileError('');
+  $('addModeNote').innerHTML = state.connected
+    ? '<b>Connected.</b> Saving creates the folder in Drive under IRCA Filing and adds the row to the Files tab of the register sheet.'
+    : '<b>Not connected.</b> Saving adds the file to this list only, marked <b>Not yet saved</b> — no Drive folder or Sheet row is created. Connect the office link in Settings first if you want both created now.';
+  var btn=$('addSave');
+  btn.disabled=false;
+  btn.textContent = state.connected ? 'Create folder & save' : 'Add to list only';
+  $('addOverlay').classList.add('open');
+  setTimeout(function(){ $('newIndex').focus(); },60);
+}
+function closeAddFile(){ $('addOverlay').classList.remove('open'); }
+function showFileList(){
+  state.fileFilter='all'; state.fileSearch='';
+  state.fileDetail=null; state.view='files'; render(); window.scrollTo(0,0);
+}
+function saveNewFile(){
+  var rawIndex=$('newIndex').value.trim().replace(/\s+/g,'');
+  var subject=$('newSubject').value.trim();
+  var fileNo=$('newFileNo').value.trim();
+  var m=/^([A-Za-z]+)-(\d+)$/.exec(rawIndex);
+  if(!m){ addFileError('Write the index like Tech-51 or Esst-17.'); $('newIndex').focus(); return; }
+  var series=m[1].toLowerCase()==='tech' ? 'Tech'
+    : m[1].toLowerCase()==='esst' ? 'Esst'
+    : m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase();
+  var index=series+'-'+m[2];
+  if(!subject){ addFileError('Write the subject of the new file.'); $('newSubject').focus(); return; }
+  if(!fileNo){ addFileError('Write the file number as on the file cover.'); $('newFileNo').focus(); return; }
+  var clash=FILES.filter(function(f){return f.index.toLowerCase()===index.toLowerCase();})[0];
+  if(clash){ addFileError(index+' is already in the list — '+clash.subject+'. Use the next free number.'); $('newIndex').focus(); return; }
+  addFileError('');
+  if(state.connected){
+    var btn=$('addSave'); btn.disabled=true; btn.textContent='Saving…';
+    apiPost({action:'addFile', index:index, subject:subject, fileNo:fileNo})
+      .then(function(j){
+        var raw=(j&&(j.file||j.entry||(j.row&&typeof j.row==='object'?j.row:null)))||{};
+        var merged={}; [j||{},raw].forEach(function(o){ for(var k in o) merged[k]=o[k]; });
+        var saved=insertFileEntry(normalizeFileEntry(merged,
+          {index:index, subject:subject, fileNo:fileNo}));
+        closeAddFile(); showFileList();
+        toast(saved.index+' — '+saved.subject+' created. Drive folder and Sheet row added.');
+      })
+      .catch(function(e){
+        btn.disabled=false; btn.textContent='Create folder & save';
+        addFileError('Not saved: '+e.message+' Nothing was added — check the connection and try again.');
+      });
+  } else {
+    insertFileEntry({index:index, subject:subject, fileNo:fileNo,
+      folderId:null, folderLink:null, localOnly:true});
+    closeAddFile(); showFileList();
+    toast(index+' — '+subject+' added to this list only. Not yet saved to Drive or the Sheet.');
+  }
+}
+$('addCancel').addEventListener('click', closeAddFile);
+$('addSave').addEventListener('click', saveNewFile);
+$('addOverlay').addEventListener('click', function(e){ if(e.target===this) closeAddFile(); });
+['newIndex','newSubject','newFileNo'].forEach(function(id){
+  $(id).addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); saveNewFile(); } });
+});
+$('newIndex').addEventListener('input', function(){
+  var no=$('newFileNo');
+  if(no.value && no.dataset.auto!=='1') return;
+  var m=/^\s*(tech|esst)-(\d+)\s*$/i.exec($('newIndex').value);
+  if(!m){ if(no.dataset.auto==='1'){ no.value=''; no.dataset.auto=''; } return; }
+  no.value = m[1].toLowerCase()==='tech'
+    ? 'APDCL/LAR/IRCA/BNGN/T-'+m[2]+'/'
+    : 'APDCL(LAR)AM/IRCA/BNGN/E-'+m[2]+'/';
+  no.dataset.auto='1';
+});
+$('newFileNo').addEventListener('input', function(){ $('newFileNo').dataset.auto=''; });
+
+/* ---------- file picker ---------- */
+var picker = {doc:null, mode:null, selected:null};
+function openPicker(doc, mode){
+  picker.doc=doc; picker.mode=mode;
+  picker.selected = mode==='change' ? (doc.suggested||null) : null;
+  $('sheetTitle').textContent = mode==='correct' ? 'Change file' : (doc.suggested ? 'Change file' : 'Choose file');
+  $('sheetSub').textContent = mode==='correct'
+    ? '“'+doc.title+'” is presently in '+doc.fileIndex+'. Pick the correct file — the document will move to that Drive folder and the register will be updated.'
+    : 'Pick the file for “'+doc.title+'”.';
+  $('pickSearch').value='';
+  renderPickList(); $('overlay').classList.add('open');
+  setTimeout(function(){ $('pickSearch').focus(); },60);
+}
+function closePicker(){ $('overlay').classList.remove('open'); picker.doc=null; }
+function renderPickList(){
+  var q = $('pickSearch').value.trim().toLowerCase();
+  var list = FILES.filter(function(f){
+    return !q || (f.index+' '+f.subject+' '+f.fileNo).toLowerCase().indexOf(q)>-1;
+  });
+  $('pickList').innerHTML = list.map(function(f){
+    var c=countFor(f.index);
+    return '<button class="pick-row'+(picker.selected===f.index?' sel':'')+'" data-pick="'+esc(f.index)+'">'+
+      '<span class="tag idx">'+esc(f.index)+'</span><span style="flex:1;min-width:0">'+
+      '<span class="ps">'+esc(f.subject)+'</span><br><span class="pf">'+esc(f.fileNo)+'</span></span>'+
+      '<span class="count-pill'+(c?' has':'')+'">'+c+'</span></button>';
+  }).join('') || '<div class="empty"><b>No file matches</b>Try a different search.</div>';
+  var btn=$('pickConfirm');
+  btn.disabled = !picker.selected;
+  btn.textContent = picker.selected
+    ? (picker.mode==='correct' ? 'Move to '+picker.selected : 'File in '+picker.selected)
+    : 'Confirm';
+}
+$('pickSearch').addEventListener('input', renderPickList);
+$('pickList').addEventListener('click', function(e){
+  var r=e.target.closest('[data-pick]'); if(!r) return;
+  picker.selected=r.getAttribute('data-pick'); renderPickList();
+});
+$('pickCancel').addEventListener('click', closePicker);
+$('overlay').addEventListener('click', function(e){ if(e.target===this) closePicker(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closePicker(); closeAddFile(); } });
+$('pickConfirm').addEventListener('click', function(){
+  if(!picker.doc || !picker.selected) return;
+  var doc=picker.doc, mode=picker.mode, sel=picker.selected;
+  closePicker();
+  if(mode==='correct') moveDocument(doc, sel); else fileDocument(doc, sel);
+});
+
+/* ---------- per-view bindings ---------- */
+function bindView(){
+  var v=$('view');
+  v.querySelectorAll('[data-approve]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var doc=state.inbox.filter(function(d){return d.id===b.getAttribute('data-approve');})[0];
+      if(doc && doc.suggested) fileDocument(doc, doc.suggested);
+    });
+  });
+  v.querySelectorAll('[data-change]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var doc=state.inbox.filter(function(d){return d.id===b.getAttribute('data-change');})[0];
+      if(doc) openPicker(doc,'change');
+    });
+  });
+  v.querySelectorAll('[data-correct]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var doc=state.filed.filter(function(d){return d.id===b.getAttribute('data-correct');})[0];
+      if(doc) openPicker(doc,'correct');
+    });
+  });
+  v.querySelectorAll('[data-open-file]').forEach(function(el){
+    el.addEventListener('click', function(e){
+      if(e.target.closest('[data-stop]')) return;
+      state.fileDetail=el.getAttribute('data-open-file'); state.view='file'; render(); window.scrollTo(0,0);
+    });
+  });
+  v.querySelectorAll('[data-add-file]').forEach(function(b){
+    b.addEventListener('click', openAddFile);
+  });
+  v.querySelectorAll('[data-filter]').forEach(function(b){
+    b.addEventListener('click', function(){ state.fileFilter=b.getAttribute('data-filter'); render(); });
+  });
+  var search=$('fileSearch');
+  if(search) search.addEventListener('input', function(){
+    state.fileSearch=search.value; var pos=search.selectionStart; render();
+    var s2=$('fileSearch'); s2.focus(); try{s2.setSelectionRange(pos,pos);}catch(e){}
+  });
+  var refresh=$('refreshBtn');
+  if(refresh) refresh.addEventListener('click', function(){
+    if(state.connected) connect(true);
+    else toast('Not connected yet. Paste the office link in Settings.');
+  });
+
+  /* upload */
+  var input=$('uploadInput'), drop=$('dropZone');
+  if(input){
+    var setFile=function(file){
+      if(!file) return;
+      var ok=/\.(jpe?g|pdf)$/i.test(file.name);
+      if(!ok){ toast('Only JPG or PDF, please.'); return; }
+      state.uploadFile=file;
+      $('uploadName').textContent=file.name+' ('+Math.max(1,Math.round(file.size/1024))+' KB)';
+      if(/\.jpe?g$/i.test(file.name)){
+        var r=new FileReader();
+        r.onload=function(){ state.uploadPreview=r.result; };
+        r.readAsDataURL(file);
+      } else state.uploadPreview=null;
+      var t=$('upTitle'); if(t && !t.value) t.value=file.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+    };
+    input.addEventListener('change', function(){ setFile(input.files[0]); });
+    ['dragover','dragenter'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over');}); });
+    ['dragleave','drop'].forEach(function(ev){ drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over');}); });
+    drop.addEventListener('drop', function(e){ setFile(e.dataTransfer.files[0]); });
+    $('uploadBtn').addEventListener('click', function(){
+      if(!state.uploadFile){ toast('Choose a JPG or PDF first.'); return; }
+      var file=state.uploadFile, isJpg=/\.jpe?g$/i.test(file.name);
+      var meta={ title:$('upTitle').value.trim()||file.name, letterNo:$('upLetter').value.trim(),
+        docDate:$('upDate').value||'', fileIndex:$('upFile').value||null };
+      var finishLocal=function(){
+        var doc={id:'u'+Date.now(), sample:!state.connected, title:meta.title,
+          letterNo:meta.letterNo||'—', docDate:meta.docDate||'—', received:'Just now',
+          via:'Uploaded here', type:isJpg?'JPG':'PDF', preview:state.uploadPreview,
+          suggested:meta.fileIndex,
+          why:meta.fileIndex?'File chosen by you at upload.':'Kept for checking from the subject — please pick the file.'};
+        state.inbox.unshift(doc); state.uploadFile=null; state.uploadPreview=null;
+        go('inbox');
+        toast(state.connected?'Sent. It is in the inbox for approval.':'Added to the inbox as a sample. Connect in Settings for actual filing.');
+      };
+      if(state.connected){
+        var r=new FileReader();
+        r.onload=function(){
+          var b64=String(r.result).split(',')[1]||'';
+          apiPost({action:'upload', name:file.name, mimeType:file.type||(isJpg?'image/jpeg':'application/pdf'),
+            dataBase64:b64, title:meta.title, letterNo:meta.letterNo, docDate:meta.docDate,
+            fileIndex:meta.fileIndex,
+            folderId:meta.fileIndex?(fileByIndex(meta.fileIndex)||{}).folderId:null})
+          .then(function(){ return connect(false); })
+          .then(function(){ go('inbox'); toast('Sent for filing.'); })
+          .catch(function(e){ toast('Upload failed: '+e.message); });
+        };
+        r.readAsDataURL(file);
+      } else finishLocal();
+    });
+  }
+
+  /* settings */
+  var connectBtn=$('connectBtn');
+  if(connectBtn){
+    connectBtn.addEventListener('click', function(){
+      var url=$('scriptUrl').value.trim();
+      if(!/^https:\/\//.test(url)){ toast('Paste the full https link of the office script.'); return; }
+      state.scriptUrl=url;
+      try{ localStorage.setItem('ircaFilingScriptUrl', url); }catch(e){}
+      connectBtn.disabled=true; connectBtn.textContent='Connecting…';
+      connect(true).then(function(){ render(); });
+    });
+    $('disconnectBtn').addEventListener('click', function(){
+      state.scriptUrl=''; state.connected=false;
+      try{ localStorage.removeItem('ircaFilingScriptUrl'); }catch(e){}
+      state.inbox=SAMPLE_INBOX.slice(); state.filed=SAMPLE_FILED.slice();
+      render(); toast('Link removed. Sample entries are shown again.');
+    });
+    $('installBtn').addEventListener('click', function(){
+      if(state.installPrompt){ var ip=state.installPrompt; ip['prompt'](); }
+      else toast('Use the browser menu → Add to Home screen (phone), or the install icon in the address bar (computer).');
+    });
+  }
+}
+
+/* install prompt + offline shell */
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); state.installPrompt=e; });
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+
+render();
+if(state.scriptUrl) connect(false);
+</script>
+</body>
+</html>
