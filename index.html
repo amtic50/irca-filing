@@ -812,13 +812,17 @@ var SAMPLE_FILED = [
   {id:'f6', sample:true, fileIndex:'Tech-41', title:'Meter testing letter — sample entry', letterNo:'Sample / 006', docDate:'08 Dec 2026', type:'PDF'}
 ];
 
+/* Office link, hardcoded (Amit, 18 Dec 2026) — the app connects on load, no paste needed.
+   A different link pasted in Settings is saved and wins over this default. */
+var DEFAULT_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwcuilYsVIdk4u-wmxNWyicAbNTzL-UTfmRXuOzmzGqrYfIryUM0Jd7EULwnF9xVT1n_w/exec';
+
 var state = {
   view:'inbox', fileDetail:null, fileFilter:'all', fileSearch:'',
   inbox: SAMPLE_INBOX.slice(), filed: SAMPLE_FILED.slice(),
-  scriptUrl:'', connected:false, busy:false, installPrompt:null,
+  scriptUrl:DEFAULT_SCRIPT_URL, connected:false, busy:false, installPrompt:null,
   uploadFile:null, uploadPreview:null
 };
-try { state.scriptUrl = localStorage.getItem('ircaFilingScriptUrl') || ''; } catch(e) {}
+try { state.scriptUrl = localStorage.getItem('ircaFilingScriptUrl') || DEFAULT_SCRIPT_URL; } catch(e) {}
 
 function $(id){ return document.getElementById(id); }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
