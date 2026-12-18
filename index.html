@@ -1099,16 +1099,45 @@ function render(){
 }
 
 /* ---------- office link (register sheet + Drive folders) ---------- */
-function apiGet(){
-  return fetch(state.scriptUrl + (state.scriptUrl.indexOf('?')>-1?'&':'?') + 'action=state')
-    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
+function getPin(){
+  var pin = null;
+  try { pin = localStorage.getItem('irca_pin'); } catch(e) {}
+  if(!pin){
+    pin = prompt('Enter PIN');
+    if(pin){ try { localStorage.setItem('irca_pin', pin); } catch(e) {} }
+  }
+  return pin || '';
 }
-function apiPost(payload){
+function apiGet(retried){
+  return fetch(state.scriptUrl + (state.scriptUrl.indexOf('?')>-1?'&':'?') + 'action=state&pin=' + encodeURIComponent(getPin()))
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+    .then(function(j){
+      if(j && j.ok===false){
+        if(j.error==='unauthorized' && !retried){
+          try { localStorage.removeItem('irca_pin'); } catch(e) {}
+          return apiGet(true);
+        }
+        throw new Error(j.error || 'The office link refused the request.');
+      }
+      return j;
+    });
+}
+function apiPost(payload, retried){
   /* text/plain keeps the request simple for the office script (no pre-flight). */
+  payload.pin = getPin();
   return fetch(state.scriptUrl, {method:'POST',
     headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(payload)})
     .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json().catch(function(){return {ok:true};}); })
-    .then(function(j){ if(j && j.ok===false) throw new Error(j.error||'The office link refused the request.'); return j; });
+    .then(function(j){
+      if(j && j.ok===false){
+        if(j.error==='unauthorized' && !retried){
+          try { localStorage.removeItem('irca_pin'); } catch(e) {}
+          return apiPost(payload, true);
+        }
+        throw new Error(j.error||'The office link refused the request.');
+      }
+      return j;
+    });
 }
 function connect(showToast){
   if(!state.scriptUrl){ state.connected=false; render(); return Promise.resolve(false); }
