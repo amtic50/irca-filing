@@ -1,5 +1,5 @@
 /* IRCA Filing service worker — cache the app shell, never cache API calls. */
-var CACHE = 'irca-filing-v5';
+var CACHE = 'irca-filing-v6';
 var SHELL = ['./', './index.html', './irca-upgrade.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', function (e) {
