@@ -28,7 +28,7 @@ document.head.appendChild(css);
 
 /* ---------- data helpers ---------- */
 function fid(d){ var m=/\/d\/([\w-]+)|[?&]id=([\w-]+)/.exec(d.driveLink||''); return d.fileId||(m&&(m[1]||m[2]))||d.id; }
-function full(d){ var o=Object.assign({},d), m=meta[fid(d)]||{}; for(var k in m) if(m[k]) o[k]=m[k]; return o; }
+function full(d){ var o=Object.assign({},d), m=meta[fid(d)]||{}; for(var k in m) if(m[k]) o[k]=m[k]; if(!o.issueNo&&o.letterNo) o.issueNo=o.letterNo; return o; }
 function ts(s){
   if(!s) return 0;
   var m=/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/.exec(s);
