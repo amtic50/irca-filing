@@ -4,7 +4,7 @@
 function load(k){ try{ return JSON.parse(localStorage.getItem(k))||{}; }catch(e){ return {}; } }
 function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 var meta=load('ircaMeta'), stamps=load('ircaStamps'), opened=load('ircaOpened');
-var ui={q:'',series:'all',to:null,sort:'filed'}, indexReady=false;
+var ui={q:'',series:'all',to:null,sub:null,sort:'filed'}, indexReady=false;
 
 /* ---------- design: a filing register, blue for Tech, red tape for Esst ---------- */
 var css=document.createElement('style');
@@ -91,18 +91,54 @@ function searchView(){
   $('q').oninput=$('qs').onchange=$('qo').onchange=redo;
 }
 
+/* ---------- Issued to tags ---------- */
+var TAGS=['AGM T&C','CEO, BEC','AGM, BED','AGM, Goalpara ED','CEO, Goalpara Circle','SDE','Other','Not set'];
+var SUB_ABBR={AESD:'Abhayapuri ESD',DESD:'Dudhnoi ESD',GESD:'Goalpara ESD',BESD:'Bongaigaon ESD'};
+function tagOf(d){
+  var t=String(d.issuedTo||'').toLowerCase();
+  if(!t.trim()) return 'Not set';
+  if(/t\s*&\s*c/.test(t)) return 'AGM T&C';
+  if(/\bsde\b|sub[-\s]?divisional engineer/.test(t)) return 'SDE';
+  if(/goalpara\s+(electrical\s+)?circle|\bgpec\b/.test(t)) return 'CEO, Goalpara Circle';
+  if(/\bbec\b|bongaigaon electrical circle/.test(t)) return 'CEO, BEC';
+  if(/\bged\b|goalpara\s+(electrical\s+division|ed)\b/.test(t)) return 'AGM, Goalpara ED';
+  if(/\bbed\b|bongaigaon electrical division/.test(t)) return 'AGM, BED';
+  return 'Other';
+}
+function subTagOf(d){
+  var t=String(d.issuedTo||'');
+  var m=/BESD[-\s]?(I{1,3}|IV|V)/i.exec(t);
+  if(m) return 'BESD-'+m[1].toUpperCase();
+  m=/\b(AESD|DESD|GESD|BESD)\b/i.exec(t);
+  if(m) return SUB_ABBR[m[1].toUpperCase()];
+  m=/([A-Za-z]+)\s+ESD/i.exec(t);
+  if(m) return m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase()+' ESD';
+  m=/([A-Za-z]+)\s+(?:Electrical\s+)?Sub[-\s]?Division/i.exec(t);
+  if(m) return m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase()+' ESD';
+  return 'Not set';
+}
+
 /* ---------- Issued to tab ---------- */
 function issuedView(){
-  var all=docs(), names=['AGM','T&C','GM','DGM','SDE','Consumer'];
-  all.forEach(function(d){ if(d.issuedTo && names.indexOf(d.issuedTo)<0) names.push(d.issuedTo); });
-  names.push('Not set');
-  function of(n){ return all.filter(function(d){return (d.issuedTo||'Not set')===n;}); }
-  if(!ui.to) ui.to=names[0];
+  var all=docs();
+  function of(n){ return all.filter(function(d){return tagOf(d)===n;}); }
+  if(!ui.to) ui.to=TAGS[0];
   ui.q='';
   var list=of(ui.to).sort(function(a,b){return letterAt(b)-letterAt(a);});
-  $('view').innerHTML='<div class="page-head"><h2>Issued to</h2></div><div class="chips">'+names.map(function(n){
+  var subsHtml='';
+  if(ui.to==='SDE'){
+    var subs={}; of('SDE').forEach(function(d){ subs[subTagOf(d)]=1; });
+    var names=Object.keys(subs).sort();
+    if(ui.sub) list=list.filter(function(d){return subTagOf(d)===ui.sub;});
+    subsHtml='<div class="chips"><button class="btn small'+(!ui.sub?' on':'')+'" data-sub="">All sub-divisions ('+of('SDE').length+')</button>'+
+      names.map(function(n){
+        var c=of('SDE').filter(function(d){return subTagOf(d)===n;}).length;
+        return '<button class="btn small'+(n===ui.sub?' on':'')+'" data-sub="'+esc(n)+'">'+esc(n)+' ('+c+')</button>';
+      }).join('')+'</div>';
+  }
+  $('view').innerHTML='<div class="page-head"><h2>Issued to</h2></div><div class="chips">'+TAGS.map(function(n){
       return '<button class="btn small'+(n===ui.to?' on':'')+'" data-to="'+esc(n)+'">'+esc(n)+' ('+of(n).length+')</button>';
-    }).join('')+'</div>'+panel(list,'No letters here yet. Use Edit details on a letter to set who it was issued to.');
+    }).join('')+'</div>'+subsHtml+panel(list,'No letters here yet. Use Edit details on a letter to set who it was issued to.');
 }
 
 /* ---------- Files tab sorting and search ---------- */
@@ -151,11 +187,12 @@ fileDocument=function(doc,i){ stamps[doc.id]=Date.now(); save('ircaStamps',stamp
 var FIELDS=[['issuedTo','Issued to'],['issueNo','Issue no.'],['consumer','Consumer name'],['consumerNo','Consumer no.'],['body','Words from the letter']];
 document.body.insertAdjacentHTML('beforeend','<div class="overlay" id="ed" role="dialog" aria-modal="true"><div class="sheet"><h3>Edit details</h3><div class="add-form">'+
   FIELDS.map(function(f){return '<div class="field"><label for="ed_'+f[0]+'">'+f[1]+'</label>'+(f[0]==='body'?'<textarea rows="4" id="ed_body"></textarea>':'<input id="ed_'+f[0]+'"'+(f[0]==='issuedTo'?' list="tos"':'')+'>')+'</div>';}).join('')+
-  '<datalist id="tos"><option value="AGM"><option value="T&amp;C"><option value="GM"><option value="DGM"><option value="SDE"><option value="Consumer"></datalist></div>'+
+  '<datalist id="tos"><option value="AGM T&amp;C"><option value="CEO, BEC"><option value="AGM, BED"><option value="AGM, Goalpara ED"><option value="CEO, Goalpara Circle"><option value="SDE"></datalist></div>'+
   '<div class="sheet-actions"><button class="btn" id="edX">Cancel</button><button class="btn primary" id="edOk">Save details</button></div></div></div>');
 var editing=null;
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-to]'); if(t){ ui.to=t.getAttribute('data-to'); render(); return; }
+  var s=e.target.closest('[data-sub]'); if(s){ ui.sub=s.getAttribute('data-sub')||null; render(); return; }
+  var t=e.target.closest('[data-to]'); if(t){ ui.to=t.getAttribute('data-to'); ui.sub=null; render(); return; }
   var b=e.target.closest('[data-edit]'); if(!b) return;
   editing=docs().filter(function(d){return String(d.id)===b.getAttribute('data-edit');})[0]; if(!editing) return;
   FIELDS.forEach(function(f){ $('ed_'+f[0]).value=editing[f[0]]||''; });
