@@ -35,6 +35,15 @@ function ts(s){
   if(m) return Date.UTC(+m[3],m[2]-1,+m[1]);
   return Date.parse(s)||Date.parse(String(s).split(',')[0])||0;
 }
+/* Show a date the way the register does: 22/12/2026 16:10.
+   The backend sends ISO (2026-12-22T16:10:00.000Z); show its date and time
+   parts as-is, and pass dd/mm/yyyy strings through unchanged. */
+function fmtDate(s){
+  if(!s) return '';
+  var m=/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(String(s));
+  if(m) return m[3]+'/'+m[2]+'/'+m[1]+(m[4]?' '+m[4]+':'+m[5]:'');
+  return String(s);
+}
 function filedAt(d){ return stamps[d.id]||ts(d.filedAt)||ts(d.received)||ts(d.docDate); }
 function letterAt(d){ return ts(d.docDate)||filedAt(d); }
 function docs(){ return state.filed.map(full); }
@@ -61,7 +70,7 @@ function row(d){
   return '<div class="filed-row"><div><span class="tag idx">'+esc(d.fileIndex)+'</span> '+
     (d.issuedTo?'<span class="tag">To '+esc(d.issuedTo)+'</span>':'')+
     '<h4>'+mark(d.title||'Untitled',ui.q)+'</h4><div class="doc-meta">No. '+mark(d.issueNo||d.letterNo||'—',ui.q)+
-    ', dated '+esc(d.docDate||'—')+(d.consumer?'<br>'+mark(d.consumer+' '+(d.consumerNo||''),ui.q):'')+'</div>'+snippet(d,ui.q)+
+    ', dated '+esc(fmtDate(d.docDate)||'—')+(d.consumer?'<br>'+mark(d.consumer+' '+(d.consumerNo||''),ui.q):'')+'</div>'+snippet(d,ui.q)+
     '</div><div class="filed-actions">'+
     (/^https:/.test(d.driveLink||'')?'<a class="btn small" target="_blank" rel="noopener" href="'+esc(d.driveLink)+'">Open</a>':'')+
     '<button class="btn small" data-edit="'+esc(d.id)+'">Edit details</button></div></div>';
